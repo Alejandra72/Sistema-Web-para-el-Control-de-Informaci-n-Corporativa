@@ -1,0 +1,1408 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TECH GUARDIAN EMPIRE - Dashboard Corporativo</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+        :root {
+            --primary-color: #6366f1;
+            --primary-dark: #4f46e5;
+            --primary-light: #818cf8;
+            --secondary-color: #1e293b;
+            --background-color: #0f172a;
+            --surface-color: #1e293b;
+            --surface-light: #334155;
+            --surface-lighter: #475569;
+            --text-primary: #f8fafc;
+            --text-secondary: #e2e8f0;
+            --text-muted: #94a3b8;
+            --border-color: #334155;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --error-color: #ef4444;
+            --info-color: #06b6d4;
+            --gradient-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-secondary: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --gradient-success: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            --gradient-warning: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            --gradient-info: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+            --shadow-xl: 0 20px 25px rgba(0, 0, 0, 0.1);
+            --shadow-2xl: 0 25px 50px rgba(0, 0, 0, 0.25);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Loading animation */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.6s ease-out forwards;
+        }
+
+        .stagger-1 { animation-delay: 0.1s; }
+        .stagger-2 { animation-delay: 0.2s; }
+        .stagger-3 { animation-delay: 0.3s; }
+        .stagger-4 { animation-delay: 0.4s; }
+
+        /* Pulse animation for important elements */
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(99, 102, 241, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(139, 92, 246, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 20%, rgba(236, 72, 153, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .dashboard-container {
+            display: flex;
+            min-height: 100vh;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 280px;
+            background: rgba(30, 41, 59, 0.95);
+            backdrop-filter: blur(20px);
+            border-right: 1px solid rgba(51, 65, 85, 0.5);
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            z-index: 1000;
+            box-shadow: var(--shadow-xl);
+        }
+
+        .sidebar-header {
+            padding: 2rem 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+            text-align: center;
+        }
+
+        .sidebar-header h2 {
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            text-shadow: 0 0 30px rgba(99, 102, 241, 0.3);
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: rgba(51, 65, 85, 0.3);
+            border-radius: 16px;
+            margin-top: 1rem;
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .user-info:hover {
+            background: rgba(51, 65, 85, 0.5);
+            border-color: rgba(99, 102, 241, 0.4);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 2px solid var(--primary-color);
+            box-shadow: 0 0 20px rgba(99, 102, 241, 0.3);
+        }
+
+        .user-details span {
+            display: block;
+            font-size: 0.875rem;
+        }
+
+        .user-details span:first-child {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .user-details span:last-child {
+            color: var(--text-muted);
+            font-size: 0.75rem;
+        }
+
+        .sidebar-menu {
+            flex: 1;
+            padding: 1.5rem 0;
+        }
+
+        .sidebar-menu ul {
+            list-style: none;
+        }
+
+        .sidebar-menu li {
+            margin-bottom: 0.5rem;
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 1.5rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+            border-radius: 12px;
+            margin: 0 1rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .menu-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(99, 102, 241, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .menu-item:hover::before {
+            left: 100%;
+        }
+
+        .menu-item:hover {
+            background: rgba(99, 102, 241, 0.1);
+            color: var(--primary-light);
+            transform: translateX(8px) scale(1.02);
+            box-shadow: var(--shadow-md);
+        }
+
+        .menu-item.active {
+            background: var(--gradient-primary);
+            color: white;
+            box-shadow: var(--shadow-lg);
+            transform: scale(1.05);
+        }
+
+        .sidebar-footer {
+            padding: 1.5rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .btn-logout {
+            width: 100%;
+            padding: 0.75rem;
+            background: var(--gradient-secondary);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-logout::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .btn-logout:hover::before {
+            left: 100%;
+        }
+
+        .btn-logout:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: var(--shadow-xl);
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            margin-left: 280px;
+            padding: 2rem;
+            overflow-y: auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        .dashboard-header {
+            margin-bottom: 2rem;
+        }
+
+        .dashboard-header h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 0 40px rgba(99, 102, 241, 0.3);
+            animation: glow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { filter: brightness(1); }
+            to { filter: brightness(1.2); }
+        }
+
+        .dashboard-subtitle {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: rgba(30, 41, 59, 0.8);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            border-radius: 20px;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-primary);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+
+        .stat-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .stat-card::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.1) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            pointer-events: none;
+        }
+
+        .stat-card:hover::after {
+            opacity: 1;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: var(--shadow-2xl);
+            border-color: rgba(99, 102, 241, 0.4);
+        }
+
+        .stat-card.urgent::before { background: var(--gradient-secondary); }
+        .stat-card.pending::before { background: var(--gradient-warning); }
+        .stat-card.progress::before { background: var(--gradient-primary); }
+        .stat-card.completed::before { background: var(--gradient-success); }
+
+        .stat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .stat-title {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--gradient-primary);
+            color: white;
+            font-size: 1.2rem;
+            box-shadow: var(--shadow-lg);
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover .stat-icon {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover .stat-number {
+            transform: scale(1.05);
+            color: var(--primary-light);
+        }
+
+        .stat-change {
+            font-size: 0.875rem;
+            color: var(--success-color);
+        }
+
+        /* Grid layouts */
+        .companeros-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .companion-card {
+            background: rgba(30, 41, 59, 0.8);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            border-radius: 20px;
+            padding: 2rem;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .companion-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.05) 0%, rgba(139, 92, 246, 0.05) 100%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .companion-card:hover::before {
+            opacity: 1;
+        }
+
+        .companion-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: var(--shadow-2xl);
+            border-color: rgba(99, 102, 241, 0.4);
+        }
+
+        .companion-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .companion-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: 3px solid var(--primary-color);
+            box-shadow: 0 0 30px rgba(99, 102, 241, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .companion-card:hover .companion-avatar {
+            transform: scale(1.1);
+            box-shadow: 0 0 40px rgba(99, 102, 241, 0.6);
+        }
+
+        .companion-info h4 {
+            color: var(--text-primary);
+            font-size: 1rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .companion-info p {
+            color: var(--text-muted);
+            font-size: 0.875rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .status-badge:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .status-badge.activo {
+            background: var(--gradient-success);
+            color: white;
+            box-shadow: var(--shadow-md);
+        }
+
+        .status-badge.ocupado {
+            background: var(--gradient-warning);
+            color: white;
+            box-shadow: var(--shadow-md);
+        }
+
+        .status-badge.inactivo {
+            background: var(--gradient-secondary);
+            color: white;
+            box-shadow: var(--shadow-md);
+        }
+
+        .companion-stats {
+            display: flex;
+            gap: 1rem;
+            margin: 1rem 0;
+            font-size: 0.875rem;
+            color: var(--text-muted);
+        }
+
+        .companion-skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .skill-tag {
+            background: rgba(99, 102, 241, 0.2);
+            color: var(--primary-light);
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .skill-tag:hover {
+            background: rgba(99, 102, 241, 0.3);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* Task Cards */
+        .tasks-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .task-card {
+            background: rgba(30, 41, 59, 0.8);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            border-radius: 20px;
+            padding: 2rem;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .task-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.05) 0%, rgba(139, 92, 246, 0.05) 100%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .task-card:hover::before {
+            opacity: 1;
+        }
+
+        .task-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: var(--shadow-2xl);
+            border-color: rgba(99, 102, 241, 0.4);
+        }
+
+        .task-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .task-header h3 {
+            color: var(--text-primary);
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .priority-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .priority-badge.urgente {
+            background: var(--gradient-secondary);
+            color: white;
+            box-shadow: var(--shadow-md);
+        }
+
+        .priority-badge.alta {
+            background: var(--gradient-warning);
+            color: white;
+            box-shadow: var(--shadow-md);
+        }
+
+        .priority-badge.media {
+            background: var(--gradient-primary);
+            color: white;
+            box-shadow: var(--shadow-md);
+        }
+
+        .priority-badge.baja {
+            background: linear-gradient(135deg, #64748b 0%, #475569 100%);
+            color: white;
+            box-shadow: var(--shadow-md);
+        }
+
+        .task-content p {
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+
+        .task-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: rgba(51, 65, 85, 0.5);
+            border-radius: 8px;
+            overflow: hidden;
+            margin: 1rem 0;
+            border: 1px solid rgba(99, 102, 241, 0.2);
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--gradient-primary);
+            transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: 8px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress-fill::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        /* Project Cards */
+        .projects-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .project-card {
+            background: rgba(30, 41, 59, 0.8);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            border-radius: 20px;
+            padding: 2rem;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.05) 0%, rgba(139, 92, 246, 0.05) 100%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .project-card:hover::before {
+            opacity: 1;
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: var(--shadow-2xl);
+            border-color: rgba(99, 102, 241, 0.4);
+        }
+
+        .project-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .project-header h4 {
+            color: var(--text-primary);
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .project-content p {
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+
+        .project-meta {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            font-size: 0.875rem;
+            color: var(--text-muted);
+        }
+
+        /* Help Cards */
+        .help-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .help-card {
+            background: rgba(30, 41, 59, 0.8);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            border-radius: 20px;
+            padding: 2rem;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .help-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.05) 0%, rgba(139, 92, 246, 0.05) 100%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .help-card:hover::before {
+            opacity: 1;
+        }
+
+        .help-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: var(--shadow-2xl);
+            border-color: rgba(99, 102, 241, 0.4);
+        }
+
+        .help-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .help-header h4 {
+            color: var(--text-primary);
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .help-content p {
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+
+        .help-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: rgba(30, 41, 59, 0.95);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            border-radius: 16px;
+            padding: 1.5rem;
+            min-width: 350px;
+            transform: translateX(400px);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 9999;
+            box-shadow: var(--shadow-2xl);
+        }
+
+        .toast.show {
+            transform: translateX(0);
+        }
+
+        .toast.success {
+            border-left: 4px solid var(--success-color);
+            background: rgba(16, 185, 129, 0.1);
+        }
+
+        .toast.error {
+            border-left: 4px solid var(--error-color);
+            background: rgba(239, 68, 68, 0.1);
+        }
+
+        .toast.info {
+            border-left: 4px solid var(--primary-color);
+            background: rgba(99, 102, 241, 0.1);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+                transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            }
+
+            .sidebar.open {
+                transform: translateX(0);
+            }
+
+            .main-content {
+                margin-left: 0;
+                padding: 1rem;
+            }
+
+            .dashboard-header h1 {
+                font-size: 2rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .companeros-grid,
+            .tasks-container,
+            .projects-container,
+            .help-container {
+                grid-template-columns: 1fr;
+            }
+
+            .toast {
+                right: 1rem;
+                bottom: 1rem;
+                min-width: 280px;
+                left: 1rem;
+            }
+
+            .stat-card,
+            .companion-card,
+            .task-card,
+            .project-card,
+            .help-card {
+                padding: 1.5rem;
+            }
+        }
+
+        .stat-card,
+        .companion-card,
+        .task-card,
+        .project-card,
+        .help-card {
+            opacity: 0;
+            animation: fadeIn 0.6s ease-out forwards;
+        }
+
+        .stat-card:nth-child(1) { animation-delay: 0.1s; }
+        .stat-card:nth-child(2) { animation-delay: 0.2s; }
+        .stat-card:nth-child(3) { animation-delay: 0.3s; }
+        .stat-card:nth-child(4) { animation-delay: 0.4s; }
+
+        .companeros-grid .companion-card:nth-child(n) {
+            animation-delay: calc(var(--i, 0) * 0.1s);
+        }
+
+        .tasks-container .task-card:nth-child(n) {
+            animation-delay: calc(var(--i, 0) * 0.1s);
+        }
+
+        .projects-container .project-card:nth-child(n) {
+            animation-delay: calc(var(--i, 0) * 0.1s);
+        }
+
+        .help-container .help-card:nth-child(n) {
+            animation-delay: calc(var(--i, 0) * 0.1s);
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fas fa-shield-alt"></i> TECH GUARDIAN EMPIRE</h2>
+                <div class="user-info">
+                    <img src="https://picsum.photos/seed/user/40/40" alt="Usuario" class="user-avatar">
+                    <div class="user-details">
+                        <span id="userName">Usuario</span>
+                        <span id="userEmail">usuario@tge.co</span>
+                    </div>
+                </div>
+            </div>
+            
+            <ul class="sidebar-menu">
+                <li><a href="#" class="menu-item active" data-page="dashboard"><i class="fas fa-home"></i> Dashboard</a></li>
+                <li><a href="#" class="menu-item" data-page="companeros"><i class="fas fa-users"></i> Compañeros</a></li>
+                <li><a href="#" class="menu-item" data-page="tareas"><i class="fas fa-tasks"></i> Tareas</a></li>
+                <li><a href="#" class="menu-item" data-page="proyectos"><i class="fas fa-project-diagram"></i> Proyectos</a></li>
+                <li><a href="#" class="menu-item" data-page="ayuda"><i class="fas fa-life-ring"></i> Ayuda</a></li>
+            </ul>
+            
+            <div class="sidebar-footer">
+                <button class="btn-logout" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i> Cerrar Sesión
+                </button>
+            </div>
+        </nav>
+        
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Dashboard Page -->
+            <div id="dashboardPage" class="page active">
+                <div class="dashboard-header">
+                    <h1>Dashboard Corporativo</h1>
+                    <p class="dashboard-subtitle">Sistema de Gestión Empresarial</p>
+                </div>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <span class="stat-title">Total Compañeros</span>
+                            <div class="stat-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                        </div>
+                        <div class="stat-number" id="totalCompaneros">50</div>
+                        <div class="stat-change">+5 este mes</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <span class="stat-title">Proyectos Activos</span>
+                            <div class="stat-icon">
+                                <i class="fas fa-project-diagram"></i>
+                            </div>
+                        </div>
+                        <div class="stat-number" id="totalProyectos">12</div>
+                        <div class="stat-change">+2 este mes</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <span class="stat-title">Tareas Pendientes</span>
+                            <div class="stat-icon">
+                                <i class="fas fa-tasks"></i>
+                            </div>
+                        </div>
+                        <div class="stat-number" id="totalTareas">12</div>
+                        <div class="stat-change">-3 esta semana</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <span class="stat-title">Tickets de Soporte</span>
+                            <div class="stat-icon">
+                                <i class="fas fa-life-ring"></i>
+                            </div>
+                        </div>
+                        <div class="stat-number" id="totalTickets">10</div>
+                        <div class="stat-change">+2 hoy</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Compañeros Page -->
+            <div id="companerosPage" class="page">
+                <div class="dashboard-header">
+                    <h1>Compañeros</h1>
+                    <p class="dashboard-subtitle">Equipo de 50 profesionales</p>
+                </div>
+                
+                <div class="companeros-grid" id="companerosGrid">
+                    <!-- Compañeros se cargarán aquí -->
+                </div>
+            </div>
+
+            <!-- Tareas Page -->
+            <div id="tareasPage" class="page">
+                <div class="dashboard-header">
+                    <h1>Tareas</h1>
+                    <p class="dashboard-subtitle">Gestión de tareas del equipo</p>
+                </div>
+                
+                <div class="tasks-container" id="tasksContainer">
+                    <!-- Tareas se cargarán aquí -->
+                </div>
+            </div>
+
+            <!-- Proyectos Page -->
+            <div id="proyectosPage" class="page">
+                <div class="dashboard-header">
+                    <h1>Proyectos</h1>
+                    <p class="dashboard-subtitle">Proyectos estratégicos corporativos</p>
+                </div>
+                
+                <div class="projects-container" id="projectsContainer">
+                    <!-- Proyectos se cargarán aquí -->
+                </div>
+            </div>
+
+            <!-- Ayuda Page -->
+            <div id="ayudaPage" class="page">
+                <div class="dashboard-header">
+                    <h1>Sistema de Ayuda</h1>
+                    <p class="dashboard-subtitle">Tickets de soporte y asistencia</p>
+                </div>
+                
+                <div class="help-container" id="helpContainer">
+                    <!-- Ayudas se cargarán aquí -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="toast">
+        <span id="toastMessage"></span>
+    </div>
+
+    <script>
+        // Datos corporativos
+        const compañeros = [
+            {id: 1, nombre: "Carlos Mendoza", email: "carlos.mendoza@tge.co", area: "Dirección y Gerencia", avatar: "https://picsum.photos/seed/carlos/40/40", estado: "activo", tareasActivas: 3, proyectos: 2, habilidades: ["Liderazgo", "Gestión", "Estrategia"]},
+            {id: 2, nombre: "Laura Torres", email: "laura.torres@tge.co", area: "Dirección y Gerencia", avatar: "https://picsum.photos/seed/laura/40/40", estado: "ocupado", tareasActivas: 5, proyectos: 3, habilidades: ["Planificación", "Análisis", "Comunicación"]},
+            {id: 3, nombre: "Andrés Gómez", email: "andres.gomez@tge.co", area: "Finanzas", avatar: "https://picsum.photos/seed/andres/40/40", estado: "activo", tareasActivas: 7, proyectos: 4, habilidades: ["Finanzas", "Presupuestos", "Control"]},
+            {id: 4, nombre: "Sofía Ruiz", email: "sofia.ruiz@tge.co", area: "Recursos Humanos", avatar: "https://picsum.photos/seed/sofia/40/40", estado: "inactivo", tareasActivas: 2, proyectos: 1, habilidades: ["RRHH", "Talento", "Cultura"]},
+            {id: 5, nombre: "Mateo Jiménez", email: "mateo.jimenez@tge.co", area: "Operaciones", avatar: "https://picsum.photos/seed/mateo/40/40", estado: "activo", tareasActivas: 4, proyectos: 2, habilidades: ["Operaciones", "Logística", "Procesos"]},
+            {id: 6, nombre: "Valeria Moreno", email: "valeria.moreno@tge.co", area: "Producto", avatar: "https://picsum.photos/seed/valeria/40/40", estado: "ocupado", tareasActivas: 6, proyectos: 3, habilidades: ["Product Management", "UX Research", "Agile"]},
+            {id: 7, nombre: "Sebastián Ramírez", email: "sebastian.ramirez@tge.co", area: "Producto", avatar: "https://picsum.photos/seed/sebastian/40/40", estado: "activo", tareasActivas: 4, proyectos: 2, habilidades: ["Market Research", "Data Analysis", "Roadmapping"]},
+            {id: 8, nombre: "Camila Vargas", email: "camila.vargas@tge.co", area: "Diseño", avatar: "https://picsum.photos/seed/camila/40/40", estado: "inactivo", tareasActivas: 3, proyectos: 1, habilidades: ["User Testing", "Prototyping", "Figma"]},
+            {id: 9, nombre: "Daniel Herrera", email: "daniel.herrera@tge.co", area: "Producto", avatar: "https://picsum.photos/seed/daniel/40/40", estado: "activo", tareasActivas: 5, proyectos: 3, habilidades: ["Business Analysis", "Requirements", "Stakeholder Mgmt"]},
+            {id: 10, nombre: "Mariana Castro", email: "mariana.castro@tge.co", area: "Diseño", avatar: "https://picsum.photos/seed/mariana/40/40", estado: "ocupado", tareasActivas: 8, proyectos: 4, habilidades: ["UI Design", "Figma", "Design Systems"]},
+            {id: 11, nombre: "Juan Morales", email: "juan.morales@tge.co", area: "Diseño", avatar: "https://picsum.photos/seed/juan/40/40", estado: "activo", tareasActivas: 3, proyectos: 2, habilidades: ["UX Research", "User Testing", "Wireframing"]},
+            {id: 12, nombre: "Paula Suárez", email: "paula.suarez@tge.co", area: "Diseño", avatar: "https://picsum.photos/seed/paula/40/40", estado: "inactivo", tareasActivas: 2, proyectos: 1, habilidades: ["Interaction Design", "Prototyping", "Usability"]},
+            {id: 13, nombre: "Gabriela Álvarez", email: "gabriela.alvarez@tge.co", area: "Ingeniería Backend", avatar: "https://picsum.photos/seed/gabriela/40/40", estado: "activo", tareasActivas: 6, proyectos: 3, habilidades: ["Node.js", "MongoDB", "Microservices"]},
+            {id: 14, nombre: "Samuel Gutierrez", email: "samuel.gutierrez@tge.co", area: "Ingeniería Backend", avatar: "https://picsum.photos/seed/samuel/40/40", estado: "activo", tareasActivas: 4, proyectos: 2, habilidades: ["Java", "Spring Boot", "PostgreSQL"]},
+            {id: 15, nombre: "Isabella Cortes", email: "isabella.cortes@tge.co", area: "Ingeniería Frontend", avatar: "https://picsum.photos/seed/isabella/40/40", estado: "ocupado", tareasActivas: 7, proyectos: 3, habilidades: ["React", "TypeScript", "Redux"]},
+            {id: 16, nombre: "Emmanuel Delgado", email: "emmanuel.delgado@tge.co", area: "Ingeniería Frontend", avatar: "https://picsum.photos/seed/emmanuel/40/40", estado: "activo", tareasActivas: 5, proyectos: 2, habilidades: ["Vue.js", "JavaScript", "CSS"]},
+            {id: 17, nombre: "Antonella Reyes", email: "antonella.reyes@tge.co", area: "Ingeniería DevOps", avatar: "https://picsum.photos/seed/antonella/40/40", estado: "ocupado", tareasActivas: 9, proyectos: 4, habilidades: ["Docker", "Kubernetes", "CI/CD"]},
+            {id: 18, nombre: "Jerónimo Salazar", email: "jeronimo.salazar@tge.co", area: "Ingeniería DevOps", avatar: "https://picsum.photos/seed/jeronimo/40/40", estado: "activo", tareasActivas: 3, proyectos: 1, habilidades: ["AWS", "Terraform", "Monitoring"]},
+            {id: 19, nombre: "Salomé Vargas", email: "salome.vargas@tge.co", area: "Marketing", avatar: "https://picsum.photos/seed/salome/40/40", estado: "activo", tareasActivas: 4, proyectos: 2, habilidades: ["SEO", "Content Marketing", "Analytics"]},
+            {id: 20, nombre: "Thiago Medina", email: "thiago.medina@tge.co", area: "Marketing", avatar: "https://picsum.photos/seed/thiago/40/40", estado: "inactivo", tareasActivas: 2, proyectos: 1, habilidades: ["Social Media", "PPC", "Email Marketing"]},
+            {id: 21, nombre: "Luciana Guerrero", email: "luciana.guerrero@tge.co", area: "Ventas", avatar: "https://picsum.photos/seed/luciana/40/40", estado: "activo", tareasActivas: 8, proyectos: 3, habilidades: ["Sales Strategy", "CRM", "Negotiation"]},
+            {id: 22, nombre: "Emiliano Acosta", email: "emiliano.acosta@tge.co", area: "Ventas", avatar: "https://picsum.photos/seed/emiliano/40/40", estado: "ocupado", tareasActivas: 6, proyectos: 2, habilidades: ["B2B Sales", "Account Management", "Presentation"]},
+            {id: 23, nombre: "Danna Cabrera", email: "danna.cabrera@tge.co", area: "Soporte", avatar: "https://picsum.photos/seed/danna/40/40", estado: "activo", tareasActivas: 5, proyectos: 1, habilidades: ["Customer Support", "Troubleshooting", "Communication"]},
+            {id: 24, nombre: "Gael Ibarra", email: "gael.ibarra@tge.co", area: "Soporte", avatar: "https://picsum.photos/seed/gael/40/40", estado: "inactivo", tareasActivas: 3, proyectos: 1, habilidades: ["Technical Support", "Documentation", "Training"]},
+            {id: 25, nombre: "Emma Bermudez", email: "emma.bermudez@tge.co", area: "Finanzas", avatar: "https://picsum.photos/seed/emma/40/40", estado: "activo", tareasActivas: 5, proyectos: 2, habilidades: ["Financial Analysis", "Budgeting", "Forecasting"]},
+            {id: 26, nombre: "Roberto Silva", email: "roberto.silva@tge.co", area: "Finanzas", avatar: "https://picsum.photos/seed/roberto/40/40", estado: "ocupado", tareasActivas: 7, proyectos: 3, habilidades: ["Contabilidad", "Auditoría", "Impuestos"]},
+            {id: 27, nombre: "Daniela Fernández", email: "daniela.fernandez@tge.co", area: "Legal", avatar: "https://picsum.photos/seed/daniela/40/40", estado: "activo", tareasActivas: 4, proyectos: 2, habilidades: ["Contratos", "Cumplimiento", "Litigios"]},
+            {id: 28, nombre: "Martín Ortega", email: "martin.ortega@tge.co", area: "Legal", avatar: "https://picsum.photos/seed/martin/40/40", estado: "inactivo", tareasActivas: 2, proyectos: 1, habilidades: ["Propiedad Intelectual", "Regulación", "Políticas"]},
+            {id: 29, nombre: "Valentina Díaz", email: "valentina.diaz@tge.co", area: "Recursos Humanos", avatar: "https://picsum.photos/seed/valentina/40/40", estado: "activo", tareasActivas: 6, proyectos: 3, habilidades: ["Reclutamiento", "Capacitación", "Beneficios"]},
+            {id: 30, nombre: "Felipe Castro", email: "felipe.castro@tge.co", area: "Recursos Humanos", avatar: "https://picsum.photos/seed/felipe/40/40", estado: "ocupado", tareasActivas: 8, proyectos: 4, habilidades: ["Nóminas", "Evaluación", "Cultura Organizacional"]},
+            {id: 31, nombre: "Isabella Ramírez", email: "isabella.ramirez@tge.co", area: "Ingeniería Backend", avatar: "https://picsum.photos/seed/isabella2/40/40", estado: "activo", tareasActivas: 5, proyectos: 2, habilidades: ["Python", "Django", "PostgreSQL"]},
+            {id: 32, nombre: "Diego Herrera", email: "diego.herrera@tge.co", area: "Ingeniería Backend", avatar: "https://picsum.photos/seed/diego/40/40", estado: "ocupado", tareasActivas: 9, proyectos: 3, habilidades: ["Ruby", "Rails", "Redis"]},
+            {id: 33, nombre: "Camila Morales", email: "camila.morales@tge.co", area: "Ingeniería Frontend", avatar: "https://picsum.photos/seed/camila2/40/40", estado: "activo", tareasActivas: 4, proyectos: 2, habilidades: ["Angular", "RxJS", "NgRx"]},
+            {id: 34, nombre: "Andrés Vargas", email: "andres.vargas@tge.co", area: "Ingeniería Frontend", avatar: "https://picsum.photos/seed/andres2/40/40", estado: "inactivo", tareasActivas: 3, proyectos: 1, habilidades: ["Svelte", "TypeScript", "Tailwind"]},
+            {id: 35, nombre: "Luciana Gómez", email: "luciana.gomez@tge.co", area: "Ingeniería QA", avatar: "https://picsum.photos/seed/luciana2/40/40", estado: "ocupado", tareasActivas: 7, proyectos: 3, habilidades: ["Selenium", "Cypress", "Jest"]},
+            {id: 36, nombre: "Mateo Fernández", email: "mateo.fernandez@tge.co", area: "Ingeniería QA", avatar: "https://picsum.photos/seed/mateo2/40/40", estado: "activo", tareasActivas: 5, proyectos: 2, habilidades: ["Test Automation", "Performance Testing", "Security Testing"]},
+            {id: 37, nombre: "Sofía Silva", email: "sofia.silva@tge.co", area: "Data Science", avatar: "https://picsum.photos/seed/sofia2/40/40", estado: "activo", tareasActivas: 6, proyectos: 3, habilidades: ["Machine Learning", "Python", "TensorFlow"]},
+            {id: 38, nombre: "Sebastián Castro", email: "sebastian.castro@tge.co", area: "Data Science", avatar: "https://picsum.photos/seed/sebastian2/40/40", estado: "ocupado", tareasActivas: 8, proyectos: 4, habilidades: ["Data Analysis", "R", "SQL"]},
+            {id: 39, nombre: "Valentina Herrera", email: "valentina.herrera@tge.co", area: "Seguridad", avatar: "https://picsum.photos/seed/valentina2/40/40", estado: "activo", tareasActivas: 4, proyectos: 2, habilidades: ["Ciberseguridad", "Firewall", "SIEM"]},
+            {id: 40, nombre: "Roberto Morales", email: "roberto.morales@tge.co", area: "Seguridad", avatar: "https://picsum.photos/seed/roberto2/40/40", estado: "inactivo", tareasActivas: 2, proyectos: 1, habilidades: ["Penetration Testing", "Vulnerability Assessment", "Compliance"]},
+            {id: 41, nombre: "Daniela Gutiérrez", email: "daniela.gutierrez@tge.co", area: "Infraestructura", avatar: "https://picsum.photos/seed/daniela2/40/40", estado: "activo", tareasActivas: 7, proyectos: 3, habilidades: ["AWS", "Azure", "Terraform"]},
+            {id: 42, nombre: "Martín Vargas", email: "martin.vargas@tge.co", area: "Infraestructura", avatar: "https://picsum.photos/seed/martin2/40/40", estado: "ocupado", tareasActivas: 9, proyectos: 4, habilidades: ["Docker", "Kubernetes", "Monitoring"]},
+            {id: 43, nombre: "Felipe Díaz", email: "felipe.diaz@tge.co", area: "Marketing", avatar: "https://picsum.photos/seed/felipe2/40/40", estado: "activo", tareasActivas: 5, proyectos: 2, habilidades: ["Google Ads", "Facebook Ads", "Analytics"]},
+            {id: 44, nombre: "Isabella Fernández", email: "isabella.fernandez@tge.co", area: "Marketing", avatar: "https://picsum.photos/seed/isabella3/40/40", estado: "inactivo", tareasActivas: 3, proyectos: 1, habilidades: ["Email Marketing", "Marketing Automation", "CRM"]},
+            {id: 45, nombre: "Diego Ramírez", email: "diego.ramirez@tge.co", area: "Ventas", avatar: "https://picsum.photos/seed/diego2/40/40", estado: "activo", tareasActivas: 6, proyectos: 3, habilidades: ["Enterprise Sales", "Key Accounts", "Sales Operations"]},
+            {id: 46, nombre: "Camila Herrera", email: "camila.herrera@tge.co", area: "Ventas", avatar: "https://picsum.photos/seed/camila3/40/40", estado: "ocupado", tareasActivas: 8, proyectos: 4, habilidades: ["Salesforce", "HubSpot", "Lead Generation"]},
+            {id: 47, nombre: "Andrés Silva", email: "andres.silva@tge.co", area: "Soporte", avatar: "https://picsum.photos/seed/andres3/40/40", estado: "activo", tareasActivas: 4, proyectos: 2, habilidades: ["Customer Success", "Technical Support", "Documentation"]},
+            {id: 48, nombre: "Valentina Gómez", email: "valentina.gomez@tge.co", area: "Soporte", avatar: "https://picsum.photos/seed/valentina3/40/40", estado: "inactivo", tareasActivas: 3, proyectos: 1, habilidades: ["Customer Service", "Quality Assurance", "Training"]},
+            {id: 49, nombre: "Mateo Díaz", email: "mateo.diaz@tge.co", area: "Finanzas", avatar: "https://picsum.photos/seed/mateo3/40/40", estado: "activo", tareasActivas: 5, proyectos: 2, habilidades: ["Financial Planning", "Investment Analysis", "Risk Management"]},
+            {id: 50, nombre: "Sofía Fernández", email: "sofia.fernandez@tge.co", area: "Finanzas", avatar: "https://picsum.photos/seed/sofia3/40/40", estado: "ocupado", tareasActivas: 7, proyectos: 3, habilidades: ["Treasury", "Cash Flow Management", "Financial Reporting"]}
+        ];
+
+        const tareas = [
+            {id: 1, titulo: "Actualizar reportes financieros Q2", descripcion: "Preparar y presentar reportes financieros del segundo trimestre. Incluir análisis de ingresos, egresos y proyecciones.", prioridad: "urgente", estado: "en-progreso", progreso: 75, fechaLimite: "2024-05-15T17:00", asignadoA: "Carlos Mendoza", categoria: "Finanzas"},
+            {id: 2, titulo: "Revisar incidencias de seguridad", descripcion: "Analizar y resolver incidencias críticas de seguridad detectadas en el sistema. Aplicar parches necesarios.", prioridad: "urgente", estado: "pendiente", progreso: 30, fechaLimite: "2024-05-12T10:00", asignadoA: "Valentina Herrera", categoria: "Seguridad"},
+            {id: 3, titulo: "Reunión con equipo de desarrollo", descripcion: "Reunión semanal de seguimiento de proyectos. Revisar avances, bloqueos y próximos entregables.", prioridad: "alta", estado: "completada", progreso: 100, fechaLimite: "2024-05-10T14:00", asignadoA: "Laura Torres", categoria: "Gestión"},
+            {id: 4, titulo: "Actualizar base de datos principal", descripcion: "Realizar mantenimiento y actualización de la base de datos principal. Optimizar índices y limpiar registros obsoletos.", prioridad: "alta", estado: "en-progreso", progreso: 60, fechaLimite: "2024-05-18T23:59", asignadoA: "Gabriela Álvarez", categoria: "Base de Datos"},
+            {id: 5, titulo: "Implementar sistema de IA corporativa", descripcion: "Desarrollar módulo de inteligencia artificial para análisis predictivo y automatización de procesos.", prioridad: "media", estado: "pendiente", progreso: 15, fechaLimite: "2024-05-25T17:00", asignadoA: "Andrés Gómez", categoria: "Innovación"},
+            {id: 6, titulo: "Auditoría de cumplimiento GDPR", descripcion: "Realizar auditoría completa de cumplimiento de regulaciones GDPR. Documentar hallazgos y plan de acción.", prioridad: "alta", estado: "pendiente", progreso: 20, fechaLimite: "2024-05-20T12:00", asignadoA: "Daniela Fernández", categoria: "Legal"},
+            {id: 7, titulo: "Capacitación equipo en nuevas herramientas", descripcion: "Organizar y dictar capacitación sobre nuevas herramientas de colaboración y productividad.", prioridad: "media", estado: "en-progreso", progreso: 40, fechaLimite: "2024-05-22T16:00", asignadoA: "Valentina Díaz", categoria: "RRHH"},
+            {id: 8, titulo: "Optimización de rendimiento web", descripcion: "Analizar y optimizar el rendimiento del sitio web corporativo. Mejorar tiempo de carga y experiencia usuario.", prioridad: "alta", estado: "pendiente", progreso: 10, fechaLimite: "2024-05-28T18:00", asignadoA: "Isabella Cortes", categoria: "Desarrollo"},
+            {id: 9, titulo: "Planificación presupuesto Q3", descripcion: "Elaborar presupuesto detallado para el tercer trimestre. Incluir proyecciones y asignación de recursos.", prioridad: "media", estado: "pendiente", progreso: 5, fechaLimite: "2024-05-30T17:00", asignadoA: "Roberto Silva", categoria: "Finanzas"},
+            {id: 10, titulo: "Implementar dashboard analytics", descripcion: "Crear dashboard interactivo para análisis de datos en tiempo real. Integrar con sistemas existentes.", prioridad: "alta", estado: "en-progreso", progreso: 55, fechaLimite: "2024-05-24T15:00", asignadoA: "Sebastián Ramírez", categoria: "Analytics"},
+            {id: 11, titulo: "Revisión de contratos con proveedores", descripcion: "Revisar y renegociar contratos con proveedores principales. Buscar optimizaciones de costos.", prioridad: "media", estado: "pendiente", progreso: 25, fechaLimite: "2024-05-26T14:00", asignadoA: "Martín Ortega", categoria: "Legal"},
+            {id: 12, titulo: "Migración a sistema cloud", descripcion: "Planificar y ejecutar migración de sistemas locales a plataforma cloud. Asegurar continuidad operativa.", prioridad: "urgente", estado: "en-progreso", progreso: 35, fechaLimite: "2024-05-19T20:00", asignadoA: "Emmanuel Delgado", categoria: "Infraestructura"}
+        ];
+
+        const proyectos = [
+            {id: 1, nombre: "Sistema de IA Corporativa", descripcion: "Implementación de plataforma de inteligencia artificial para análisis predictivo, automatización de procesos y toma de decisiones basada en datos.", categoria: "Innovación", estado: "en-progreso", progreso: 65, miembros: 12, diasRestantes: 25, presupuesto: "$250,000", responsable: "Carlos Mendoza"},
+            {id: 2, nombre: "Plataforma de Seguridad TGE", descripcion: "Desarrollo de sistema integral de ciberseguridad con monitoreo en tiempo real, detección de amenazas y respuesta automática.", categoria: "Seguridad", estado: "en-progreso", progreso: 40, miembros: 8, diasRestantes: 35, presupuesto: "$180,000", responsable: "Valentina Herrera"},
+            {id: 3, nombre: "Dashboard Analytics Avanzado", descripcion: "Creación de dashboard interactivo con visualización de datos en tiempo real, KPIs personalizables y reportes automáticos.", categoria: "Analytics", estado: "activo", progreso: 85, miembros: 6, diasRestantes: 10, presupuesto: "$95,000", responsable: "Sebastián Ramírez"},
+            {id: 4, nombre: "Sistema de Control Empresarial", descripcion: "Plataforma integrada para gestión de procesos, control de calidad y seguimiento de métricas corporativas.", categoria: "Gestión", estado: "en-progreso", progreso: 55, miembros: 10, diasRestantes: 45, presupuesto: "$320,000", responsable: "Laura Torres"},
+            {id: 5, nombre: "Modernización de Infraestructura Cloud", descripcion: "Migración completa de sistemas on-premise a AWS con arquitectura serverless y microservicios.", categoria: "Infraestructura", estado: "activo", progreso: 70, miembros: 7, diasRestantes: 20, presupuesto: "$450,000", responsable: "Emmanuel Delgado"},
+            {id: 6, nombre: "Portal de Clientes Corporativo", descripcion: "Desarrollo de portal web para clientes con acceso a servicios, facturación electrónica y soporte integrado.", categoria: "Clientes", estado: "en-progreso", progreso: 45, miembros: 5, diasRestantes: 30, presupuesto: "$150,000", responsable: "Mariana Castro"},
+            {id: 7, nombre: "Sistema de Gestión Documental", descripcion: "Implementación de DMS para gestión centralizada de documentos con control de versiones y flujos de aprobación.", categoria: "Documentación", estado: "activo", progreso: 80, miembros: 4, diasRestantes: 15, presupuesto: "$85,000", responsable: "Gabriela Álvarez"},
+            {id: 8, nombre: "Optimización de Rendimiento Web", descripcion: "Mejora completa del rendimiento del sitio web corporativo con optimización SEO, velocidad y experiencia usuario.", categoria: "Web", estado: "en-progreso", progreso: 60, miembros: 6, diasRestantes: 22, presupuesto: "$120,000", responsable: "Isabella Cortes"},
+            {id: 9, nombre: "Plataforma E-learning Empresarial", descripcion: "Creación de sistema de aprendizaje online con cursos interactivos, evaluaciones y certificaciones corporativas.", categoria: "Educación", estado: "activo", progreso: 35, miembros: 8, diasRestantes: 50, presupuesto: "$200,000", responsable: "Andrés Gómez"},
+            {id: 10, nombre: "Sistema de Integración APIs", descripcion: "Desarrollo de plataforma centralizada para integración de APIs externas con monitoreo y gestión de conexiones.", categoria: "Integración", estado: "en-progreso", progreso: 25, miembros: 5, diasRestantes: 60, presupuesto: "$175,000", responsable: "Samuel Gutierrez"},
+            {id: 11, nombre: "Auditoría de Cumplimiento Normativo", descripcion: "Implementación de sistema para auditoría automatizada de cumplimiento GDPR, SOX y otras regulaciones.", categoria: "Compliance", estado: "activo", progreso: 90, miembros: 3, diasRestantes: 8, presupuesto: "$130,000", responsable: "Daniela Fernández"},
+            {id: 12, nombre: "Modernización de Sistema ERP", descripcion: "Actualización completa del sistema ERP con nuevas funcionalidades, interfaz moderna e integración con sistemas existentes.", categoria: "ERP", estado: "en-progreso", progreso: 30, miembros: 15, diasRestantes: 90, presupuesto: "$500,000", responsable: "Martín Ortega"}
+        ];
+
+        const solicitudesAyuda = [
+            {id: 1, titulo: "Ticket #001 - Caída de Servidor Principal", descripcion: "El servidor web principal está caído desde hace 30 minutos. Afectando a todos los usuarios del portal corporativo.", prioridad: "crítico", estado: "en-progreso", categoria: "Infraestructura", ticketId: "INF-2024-001", asignadoA: "Emmanuel Delgado"},
+            {id: 2, titulo: "Ticket #002 - Problema con Login OAuth", descripcion: "Los usuarios no pueden iniciar sesión mediante el sistema OAuth de Google. Error en el token de autenticación.", prioridad: "alto", estado: "pendiente", categoria: "Autenticación", ticketId: "AUTH-2024-002", asignadoA: "Gabriela Álvarez"},
+            {id: 3, titulo: "Ticket #003 - Lentitud en Dashboard Analytics", descripcion: "El dashboard de analytics está tardando más de 30 segundos en cargar. Necesito optimización de consultas y caché.", prioridad: "medio", estado: "resuelto", categoria: "Rendimiento", ticketId: "PERF-2024-003", asignadoA: "Sebastián Ramírez"},
+            {id: 4, titulo: "Ticket #004 - Error en Exportación de Reportes", descripcion: "La función de exportación de reportes a PDF está generando archivos corruptos. Los usuarios no pueden descargar los reportes financieros.", prioridad: "alto", estado: "en-progreso", categoria: "Reportes", ticketId: "REP-2024-004", asignadoA: "Isabella Cortes"},
+            {id: 5, titulo: "Ticket #005 - Sincronización de Calendario", descripcion: "El calendario corporativo no está sincronizando con Outlook. Los eventos no se actualizan automáticamente.", prioridad: "medio", estado: "pendiente", categoria: "Integración", ticketId: "INT-2024-005", asignadoA: "Samuel Gutierrez"},
+            {id: 6, titulo: "Ticket #006 - Acceso Denegado a Módulo RRHH", descripcion: "Varios usuarios reportan acceso denegado al módulo de Recursos Humanos. Posible problema con permisos de rol.", prioridad: "alto", estado: "pendiente", categoria: "Seguridad", ticketId: "SEC-2024-006", asignadoA: "Valentina Herrera"},
+            {id: 7, titulo: "Ticket #007 - Error en Notificaciones Push", descripcion: "Las notificaciones push no están llegando a dispositivos móviles. El servicio de Firebase está configurado pero no funciona.", prioridad: "medio", estado: "en-progreso", categoria: "Móvil", ticketId: "MOB-2024-007", asignadoA: "Camila Vargas"},
+            {id: 8, titulo: "Ticket #008 - Backup Automático Fallido", descripcion: "El sistema de backup automático no está funcionando desde hace 3 días. Los respaldos nocturnos están fallando.", prioridad: "crítico", estado: "pendiente", categoria: "Infraestructura", ticketId: "BACKUP-2024-008", asignadoA: "Martín Vargas"},
+            {id: 9, titulo: "Ticket #009 - Problema con API de Pagos", descripcion: "La API de procesamiento de pagos está rechazando transacciones válidas. Afectando el flujo de cobro en línea.", prioridad: "crítico", estado: "en-progreso", categoria: "Pagos", ticketId: "PAY-2024-009", asignadoA: "Emma Bermudez"},
+            {id: 10, titulo: "Ticket #010 - Actualización de Certificado SSL", descripcion: "El certificado SSL del dominio principal expira en 7 días. Necesita renovación urgente para evitar interrupción del servicio.", prioridad: "alto", estado: "pendiente", categoria: "Seguridad", ticketId: "SSL-2024-010", asignadoA: "Martín Ortega"}
+        ];
+
+        // Funciones principales
+        function showPage(pageName) {
+            // Ocultar todas las páginas
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Mostrar la página seleccionada
+            const selectedPage = document.getElementById(pageName + 'Page');
+            if (selectedPage) {
+                selectedPage.classList.add('active');
+                
+                // Cargar datos específicos de la página
+                if (pageName === 'companeros') {
+                    mostrarCompañeros();
+                } else if (pageName === 'tareas') {
+                    mostrarTareas();
+                } else if (pageName === 'proyectos') {
+                    mostrarProyectos();
+                } else if (pageName === 'ayuda') {
+                    mostrarAyudas();
+                }
+            }
+            
+            // Actualizar menú activo
+            document.querySelectorAll('.menu-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            const activeMenuItem = document.querySelector(`[data-page="${pageName}"]`);
+            if (activeMenuItem) {
+                activeMenuItem.classList.add('active');
+            }
+        }
+
+        function mostrarCompañeros() {
+            const container = document.getElementById('companerosGrid');
+            container.innerHTML = '';
+            
+            compañeros.forEach((compañero, index) => {
+                const card = document.createElement('div');
+                card.className = 'companion-card';
+                card.style.setProperty('--i', index);
+                card.innerHTML = `
+                    <div class="companion-header">
+                        <img src="${compañero.avatar}" alt="${compañero.nombre}" class="companion-avatar">
+                        <div class="companion-info">
+                            <h4>${compañero.nombre}</h4>
+                            <p>${compañero.area}</p>
+                            <span class="status-badge ${compañero.estado}">${compañero.estado}</span>
+                        </div>
+                    </div>
+                    <div class="companion-stats">
+                        <span><i class="fas fa-tasks"></i> ${compañero.tareasActivas} tareas</span>
+                        <span><i class="fas fa-project-diagram"></i> ${compañero.proyectos} proyectos</span>
+                    </div>
+                    <div class="companion-skills">
+                        ${compañero.habilidades.map(habilidad => `<span class="skill-tag">${habilidad}</span>`).join('')}
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function mostrarTareas() {
+            const container = document.getElementById('tasksContainer');
+            container.innerHTML = '';
+            
+            tareas.forEach((tarea, index) => {
+                const card = document.createElement('div');
+                card.className = 'task-card';
+                card.style.setProperty('--i', index);
+                card.innerHTML = `
+                    <div class="task-header">
+                        <h3>${tarea.titulo}</h3>
+                        <span class="priority-badge ${tarea.prioridad}">${tarea.prioridad}</span>
+                    </div>
+                    <div class="task-content">
+                        <p>${tarea.descripcion}</p>
+                        <div class="task-meta">
+                            <span><i class="fas fa-calendar"></i> ${new Date(tarea.fechaLimite).toLocaleDateString()}</span>
+                            <span><i class="fas fa-user"></i> ${tarea.asignadoA}</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: ${tarea.progreso}%"></div>
+                        </div>
+                        <span class="status-badge ${tarea.estado}">${tarea.estado}</span>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function mostrarProyectos() {
+            const container = document.getElementById('projectsContainer');
+            container.innerHTML = '';
+            
+            proyectos.forEach((proyecto, index) => {
+                const card = document.createElement('div');
+                card.className = 'project-card';
+                card.style.setProperty('--i', index);
+                card.innerHTML = `
+                    <div class="project-header">
+                        <h4>${proyecto.nombre}</h4>
+                        <span class="status-badge ${proyecto.estado}">${proyecto.estado}</span>
+                    </div>
+                    <div class="project-content">
+                        <p>${proyecto.descripcion}</p>
+                        <div class="project-meta">
+                            <span><i class="fas fa-tag"></i> ${proyecto.categoria}</span>
+                            <span><i class="fas fa-users"></i> ${proyecto.miembros} miembros</span>
+                            <span><i class="fas fa-dollar-sign"></i> ${proyecto.presupuesto}</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: ${proyecto.progreso}%"></div>
+                        </div>
+                        <small>Responsable: ${proyecto.responsable} | ${proyecto.diasRestantes} días restantes</small>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function mostrarAyudas() {
+            const container = document.getElementById('helpContainer');
+            container.innerHTML = '';
+            
+            solicitudesAyuda.forEach((solicitud, index) => {
+                const card = document.createElement('div');
+                card.className = 'help-card';
+                card.style.setProperty('--i', index);
+                card.innerHTML = `
+                    <div class="help-header">
+                        <h4>${solicitud.titulo}</h4>
+                        <span class="priority-badge ${solicitud.prioridad}">${solicitud.prioridad}</span>
+                    </div>
+                    <div class="help-content">
+                        <p>${solicitud.descripcion}</p>
+                        <div class="help-meta">
+                            <span><i class="fas fa-tag"></i> ${solicitud.ticketId}</span>
+                            <span><i class="fas fa-folder"></i> ${solicitud.categoria}</span>
+                            <span><i class="fas fa-user"></i> Asignado a: ${solicitud.asignadoA}</span>
+                        </div>
+                        <span class="status-badge ${solicitud.estado}">${solicitud.estado}</span>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function showToast(message, type = 'info') {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toastMessage');
+            
+            toast.className = `toast ${type}`;
+            toastMessage.textContent = message;
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        function logout() {
+            if (confirm('¿Estás seguro de que quieres cerrar sesión?')) {
+                showToast('👋 Sesión cerrada correctamente', 'success');
+                setTimeout(() => {
+                    window.location.href = 'login.html';
+                }, 2000);
+            }
+        }
+
+        // Inicialización
+        document.addEventListener('DOMContentLoaded', function() {
+            // Cargar usuario desde localStorage
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            if (currentUser) {
+                document.getElementById('userName').textContent = currentUser.nombre || 'Usuario';
+                document.getElementById('userEmail').textContent = currentUser.email || 'usuario@tge.co';
+            }
+            
+            // Event listeners del menú
+            document.querySelectorAll('.menu-item').forEach(item => {
+                item.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const pageName = this.getAttribute('data-page');
+                    showPage(pageName);
+                });
+            });
+        });
+    </script>
+</body>
+</html>

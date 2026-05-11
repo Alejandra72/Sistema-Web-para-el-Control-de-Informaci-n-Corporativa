@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TECH GUARDIAN EMPIRE - Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #020617 0%, #1E293B 50%, #2563EB 100%);
+            color: #F8FAFC;
+            min-height: 100vh;
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 280px;
+            background: rgba(30, 41, 59, 0.95);
+            backdrop-filter: blur(10px);
+            border-right: 1px solid rgba(37, 99, 235, 0.3);
+            padding: 2rem 0;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        .sidebar-header {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding: 0 1.5rem;
+        }
+
+        .sidebar-header h2 {
+            background: linear-gradient(135deg, #2563EB 0%, #0EA5E9 50%, #06B6D4 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: rgba(37, 99, 235, 0.1);
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+        }
+
+        .user-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            border: 2px solid #2563EB;
+        }
+
+        .user-details span {
+            display: block;
+            font-size: 0.9rem;
+        }
+
+        .user-details span:first-child {
+            font-weight: 600;
+            color: #F8FAFC;
+        }
+
+        .user-details span:last-child {
+            color: #94A3B8;
+            font-size: 0.8rem;
+        }
+
+        .menu {
+            list-style: none;
+        }
+
+        .menu-item {
+            padding: 1rem 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-left: 3px solid transparent;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .menu-item:hover {
+            background: rgba(37, 99, 235, 0.1);
+            border-left-color: #2563EB;
+            transform: translateX(4px);
+        }
+
+        .menu-item.active {
+            background: linear-gradient(135deg, #2563EB 0%, #0EA5E9 100%);
+            border-left-color: #0EA5E9;
+        }
+
+        .logout-btn {
+            position: absolute;
+            bottom: 2rem;
+            left: 1.5rem;
+            right: 1.5rem;
+            padding: 0.75rem;
+            background: #EF4444;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .logout-btn:hover {
+            background: #DC2626;
+            transform: translateY(-2px);
+        }
+
+        .main-content {
+            margin-left: 280px;
+            flex: 1;
+            padding: 2rem;
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .dashboard-header {
+            background: rgba(30, 41, 59, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(37, 99, 235, 0.3);
+        }
+
+        .dashboard-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, #2563EB 0%, #0EA5E9 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .companeros-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .companion-card {
+            background: rgba(30, 41, 59, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(37, 99, 235, 0.3);
+            border-radius: 12px;
+            padding: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .companion-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3);
+            border-color: #2563EB;
+        }
+
+        .companion-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(135deg, #2563EB 0%, #0EA5E9 100%);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .companion-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .companion-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .companion-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            border: 2px solid #2563EB;
+        }
+
+        .companion-info h4 {
+            margin-bottom: 0.25rem;
+            color: #F8FAFC;
+        }
+
+        .companion-info p {
+            color: #94A3B8;
+            font-size: 0.9rem;
+        }
+
+        .status-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            display: inline-block;
+            margin-top: 0.5rem;
+        }
+
+        .status-badge.activo {
+            background: rgba(16, 185, 129, 0.2);
+            color: #10B981;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+
+        .status-badge.ocupado {
+            background: rgba(245, 158, 11, 0.2);
+            color: #F59E0B;
+            border: 1px solid rgba(245, 158, 11, 0.3);
+        }
+
+        .status-badge.inactivo {
+            background: rgba(107, 114, 128, 0.2);
+            color: #94A3B8;
+            border: 1px solid rgba(107, 114, 128, 0.3);
+        }
+
+        .companion-stats {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+            font-size: 0.85rem;
+            color: #CBD5E1;
+        }
+
+        .companion-actions {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .btn-small {
+            padding: 0.5rem 0.75rem;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: #2563EB;
+            color: white;
+        }
+
+        .btn-small:hover {
+            background: #1E40AF;
+            transform: translateY(-1px);
+        }
+
+        .toast {
+            position: fixed;
+            top: 2rem;
+            right: 2rem;
+            background: rgba(30, 41, 59, 0.95);
+            border: 1px solid rgba(37, 99, 235, 0.3);
+            border-radius: 12px;
+            padding: 1rem 1.5rem;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3);
+            z-index: 9999;
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+            min-width: 300px;
+        }
+
+        .toast.show {
+            transform: translateX(0);
+        }
+
+        .filters {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-select, .search-input {
+            padding: 0.75rem;
+            border: 1px solid rgba(37, 99, 235, 0.3);
+            border-radius: 8px;
+            background: rgba(30, 41, 59, 0.8);
+            color: #F8FAFC;
+            backdrop-filter: blur(10px);
+        }
+
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: rgba(30, 41, 59, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(37, 99, 235, 0.3);
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #2563EB;
+        }
+
+        .stat-label {
+            color: #94A3B8;
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fas fa-shield-alt"></i> TECH GUARDIAN EMPIRE</h2>
+                <div class="user-info">
+                    <img src="https://picsum.photos/seed/user/48/48" alt="Usuario" class="user-avatar">
+                    <div class="user-details">
+                        <span id="userName">Usuario</span>
+                        <span id="userEmail">usuario@tge.co</span>
+                    </div>
+                </div>
+            </div>
+            
+            <ul class="menu">
+                <li class="menu-item active" data-page="dashboard">
+                    <i class="fas fa-home"></i> Dashboard
+                </li>
+                <li class="menu-item" data-page="companeros">
+                    <i class="fas fa-users"></i> Compañeros
+                </li>
+                <li class="menu-item" data-page="tareas">
+                    <i class="fas fa-tasks"></i> Tareas
+                </li>
+                <li class="menu-item" data-page="ayuda">
+                    <i class="fas fa-life-ring"></i> Ayuda
+                </li>
+                <li class="menu-item" data-page="proyectos">
+                    <i class="fas fa-project-diagram"></i> Proyectos
+                </li>
+                <li class="menu-item" data-page="estadisticas">
+                    <i class="fas fa-chart-bar"></i> Estadísticas
+                </li>
+            </ul>
+            
+            <button class="logout-btn" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i> Cerrar Sesión
+            </button>
+        </aside>
+
+        <main class="main-content">
+            <!-- Dashboard Page -->
+            <div id="dashboardPage" class="page active">
+                <div class="dashboard-header">
+                    <h1>Bienvenido a TECH GUARDIAN EMPIRE</h1>
+                    <p class="dashboard-subtitle">Sistema de Gestión Corporativa</p>
+                </div>
+                
+                <div class="stats-container">
+                    <div class="stat-card">
+                        <div class="stat-number">55</div>
+                        <div class="stat-label">Compañeros Activos</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">12</div>
+                        <div class="stat-label">Proyectos Activos</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">28</div>
+                        <div class="stat-label">Tareas Pendientes</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">95%</div>
+                        <div class="stat-label">Productividad</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Compañeros Page -->
+            <div id="companerosPage" class="page">
+                <div class="dashboard-header">
+                    <h1>Compañeros</h1>
+                    <p class="dashboard-subtitle">55 profesionales en el equipo</p>
+                </div>
+                
+                <div class="filters">
+                    <select class="filter-select" id="filtroEstado">
+                        <option value="">Todos los estados</option>
+                        <option value="activo">Activo</option>
+                        <option value="ocupado">Ocupado</option>
+                        <option value="inactivo">Inactivo</option>
+                    </select>
+                    <select class="filter-select" id="filtroArea">
+                        <option value="">Todas las áreas</option>
+                        <option value="Ingeniería Backend">Ingeniería Backend</option>
+                        <option value="Ingeniería Frontend">Ingeniería Frontend</option>
+                        <option value="Marketing Digital">Marketing Digital</option>
+                        <option value="Ventas">Ventas</option>
+                    </select>
+                    <input type="text" class="search-input" id="buscarCompanero" placeholder="Buscar compañero...">
+                </div>
+                
+                <div class="companeros-grid" id="companerosGrid">
+                    <!-- Compañeros se cargarán aquí -->
+                </div>
+            </div>
+
+            <!-- Otras páginas (simuladas) -->
+            <div id="tareasPage" class="page">
+                <div class="dashboard-header">
+                    <h1>Tareas</h1>
+                    <p class="dashboard-subtitle">Gestión de tareas del equipo</p>
+                </div>
+            </div>
+
+            <div id="ayudaPage" class="page">
+                <div class="dashboard-header">
+                    <h1>Sistema de Ayuda</h1>
+                    <p class="dashboard-subtitle">Soporte y asistencia</p>
+                </div>
+            </div>
+
+            <div id="proyectosPage" class="page">
+                <div class="dashboard-header">
+                    <h1>Proyectos</h1>
+                    <p class="dashboard-subtitle">Gestión de proyectos</p>
+                </div>
+            </div>
+
+            <div id="estadisticasPage" class="page">
+                <div class="dashboard-header">
+                    <h1>Estadísticas</h1>
+                    <p class="dashboard-subtitle">Análisis y métricas</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div class="toast" id="toast">
+        <div class="toast-content">
+            <div class="toast-icon"><i class="fas fa-info-circle"></i></div>
+            <div class="toast-message" id="toastMessage">Mensaje</div>
+        </div>
+    </div>
+
+    <script>
+        // Datos de compañeros
+        const compañeros = [
+            { id: 1, nombre: "Carlos Mendoza", email: "carlos.mendoza@tge.co", area: "Dirección y Gerencia", avatar: "https://picsum.photos/seed/carlos/48/48", estado: "activo", tareasActivas: 3, proyectos: 2 },
+            { id: 2, nombre: "Laura Torres", email: "laura.torres@tge.co", area: "Dirección y Gerencia", avatar: "https://picsum.photos/seed/laura/48/48", estado: "ocupado", tareasActivas: 5, proyectos: 3 },
+            { id: 3, nombre: "Andrés Gómez", email: "andres.gomez@tge.co", area: "Dirección y Gerencia", avatar: "https://picsum.photos/seed/andres/48/48", estado: "activo", tareasActivas: 7, proyectos: 4 },
+            { id: 4, nombre: "Sofía Ruiz", email: "sofia.ruiz@tge.co", area: "Dirección y Gerencia", avatar: "https://picsum.photos/seed/sofia/48/48", estado: "inactivo", tareasActivas: 2, proyectos: 1 },
+            { id: 5, nombre: "Mateo Jiménez", email: "mateo.jimenez@tge.co", area: "Dirección y Gerencia", avatar: "https://picsum.photos/seed/mateo/48/48", estado: "activo", tareasActivas: 4, proyectos: 2 },
+            { id: 6, nombre: "Valeria Moreno", email: "valeria.moreno@tge.co", area: "Producto", avatar: "https://picsum.photos/seed/valeria/48/48", estado: "ocupado", tareasActivas: 6, proyectos: 3 },
+            { id: 7, nombre: "Sebastián Ramírez", email: "sebastian.ramirez@tge.co", area: "Producto", avatar: "https://picsum.photos/seed/sebastian/48/48", estado: "activo", tareasActivas: 4, proyectos: 2 },
+            { id: 8, nombre: "Camila Vargas", email: "camila.vargas@tge.co", area: "Producto", avatar: "https://picsum.photos/seed/camila/48/48", estado: "inactivo", tareasActivas: 3, proyectos: 1 },
+            { id: 9, nombre: "Daniel Herrera", email: "daniel.herrera@tge.co", area: "Producto", avatar: "https://picsum.photos/seed/daniel/48/48", estado: "activo", tareasActivas: 5, proyectos: 3 },
+            { id: 10, nombre: "Mariana Castro", email: "mariana.castro@tge.co", area: "Diseño UX/UI", avatar: "https://picsum.photos/seed/mariana/48/48", estado: "ocupado", tareasActivas: 8, proyectos: 4 },
+            { id: 11, nombre: "Juan Morales", email: "juan.morales@tge.co", area: "Diseño UX/UI", avatar: "https://picsum.photos/seed/juan/48/48", estado: "activo", tareasActivas: 3, proyectos: 2 },
+            { id: 12, nombre: "Paula Suárez", email: "paula.suarez@tge.co", area: "Diseño UX/UI", avatar: "https://picsum.photos/seed/paula/48/48", estado: "inactivo", tareasActivas: 2, proyectos: 1 },
+            { id: 13, nombre: "Gabriela Álvarez", email: "gabriela.alvarez@tge.co", area: "Ingeniería Backend", avatar: "https://picsum.photos/seed/gabriela/48/48", estado: "activo", tareasActivas: 6, proyectos: 3 },
+            { id: 14, nombre: "Samuel Gutierrez", email: "samuel.gutierrez@tge.co", area: "Ingeniería Backend", avatar: "https://picsum.photos/seed/samuel/48/48", estado: "activo", tareasActivas: 4, proyectos: 2 },
+            { id: 15, nombre: "Isabella Cortes", email: "isabella.cortes@tge.co", area: "Ingeniería Frontend", avatar: "https://picsum.photos/seed/isabella/48/48", estado: "ocupado", tareasActivas: 7, proyectos: 3 },
+            { id: 16, nombre: "Emmanuel Delgado", email: "emmanuel.delgado@tge.co", area: "Ingeniería Frontend", avatar: "https://picsum.photos/seed/emmanuel/48/48", estado: "activo", tareasActivas: 5, proyectos: 2 },
+            { id: 17, nombre: "Antonella Reyes", email: "antonella.reyes@tge.co", area: "Ingeniería DevOps", avatar: "https://picsum.photos/seed/antonella/48/48", estado: "ocupado", tareasActivas: 9, proyectos: 4 },
+            { id: 18, nombre: "Jerónimo Salazar", email: "jeronimo.salazar@tge.co", area: "Ingeniería DevOps", avatar: "https://picsum.photos/seed/jeronimo/48/48", estado: "activo", tareasActivas: 3, proyectos: 1 },
+            { id: 19, nombre: "Salomé Vargas", email: "salome.vargas@tge.co", area: "Marketing Digital", avatar: "https://picsum.photos/seed/salome/48/48", estado: "activo", tareasActivas: 4, proyectos: 2 },
+            { id: 20, nombre: "Thiago Medina", email: "thiago.medina@tge.co", area: "Marketing Digital", avatar: "https://picsum.photos/seed/thiago/48/48", estado: "inactivo", tareasActivas: 2, proyectos: 1 },
+            { id: 21, nombre: "Luciana Guerrero", email: "luciana.guerrero@tge.co", area: "Ventas", avatar: "https://picsum.photos/seed/luciana/48/48", estado: "activo", tareasActivas: 8, proyectos: 3 },
+            { id: 22, nombre: "Emiliano Acosta", email: "emiliano.acosta@tge.co", area: "Ventas", avatar: "https://picsum.photos/seed/emiliano/48/48", estado: "ocupado", tareasActivas: 6, proyectos: 2 },
+            { id: 23, nombre: "Danna Cabrera", email: "danna.cabrera@tge.co", area: "Atención al Cliente", avatar: "https://picsum.photos/seed/danna/48/48", estado: "activo", tareasActivas: 5, proyectos: 1 },
+            { id: 24, nombre: "Gael Ibarra", email: "gael.ibarra@tge.co", area: "Atención al Cliente", avatar: "https://picsum.photos/seed/gael/48/48", estado: "inactivo", tareasActivas: 3, proyectos: 1 },
+            { id: 25, nombre: "Emma Bermudez", email: "emma.bermudez@tge.co", area: "Finanzas", avatar: "https://picsum.photos/seed/emma/48/48", estado: "activo", tareasActivas: 5, proyectos: 2 }
+        ];
+
+        // Funciones principales
+        function initializeApp() {
+            console.log('=== INICIANDO TECH GUARDIAN EMPIRE ===');
+            
+            // Cargar usuario
+            loadUser();
+            
+            // Configurar event listeners
+            setupEventListeners();
+            
+            // Cargar compañeros
+            mostrarCompañeros();
+            
+            console.log('SISTEMA INICIADO CORRECTAMENTE');
+        }
+
+        function loadUser() {
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            if (currentUser) {
+                document.getElementById('userName').textContent = currentUser.nombre || currentUser.email || 'Usuario';
+                document.getElementById('userEmail').textContent = currentUser.email || 'usuario@tge.co';
+                console.log('Usuario cargado:', currentUser);
+            } else {
+                console.log('No hay usuario en localStorage');
+            }
+        }
+
+        function setupEventListeners() {
+            // Menú navigation
+            document.querySelectorAll('.menu-item').forEach(item => {
+                item.addEventListener('click', function() {
+                    const pageName = this.getAttribute('data-page');
+                    showPage(pageName);
+                });
+            });
+
+            // Filtros de compañeros
+            document.getElementById('filtroEstado')?.addEventListener('change', mostrarCompañeros);
+            document.getElementById('filtroArea')?.addEventListener('change', mostrarCompañeros);
+            document.getElementById('buscarCompanero')?.addEventListener('input', mostrarCompañeros);
+        }
+
+        function showPage(pageName) {
+            console.log('Mostrando página:', pageName);
+            
+            // Ocultar todas las páginas
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Mostrar página seleccionada
+            const targetPage = document.getElementById(pageName + 'Page');
+            if (targetPage) {
+                targetPage.classList.add('active');
+            }
+            
+            // Actualizar menú activo
+            document.querySelectorAll('.menu-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            document.querySelector(`[data-page="${pageName}"]`).classList.add('active');
+        }
+
+        function mostrarCompañeros() {
+            const container = document.getElementById('companerosGrid');
+            if (!container) return;
+
+            const filtroEstado = document.getElementById('filtroEstado')?.value || '';
+            const filtroArea = document.getElementById('filtroArea')?.value || '';
+            const busqueda = document.getElementById('buscarCompanero')?.value.toLowerCase() || '';
+
+            let compañerosFiltrados = compañeros.filter(compañero => {
+                const cumpleEstado = !filtroEstado || compañero.estado === filtroEstado;
+                const cumpleArea = !filtroArea || compañero.area === filtroArea;
+                const cumpleBusqueda = !busqueda || 
+                    compañero.nombre.toLowerCase().includes(busqueda) || 
+                    compañero.area.toLowerCase().includes(busqueda) ||
+                    compañero.email.toLowerCase().includes(busqueda);
+                
+                return cumpleEstado && cumpleArea && cumpleBusqueda;
+            });
+
+            container.innerHTML = '';
+            
+            compañerosFiltrados.forEach(compañero => {
+                const card = createCompanionCard(compañero);
+                container.appendChild(card);
+            });
+
+            console.log(`Mostrando ${compañerosFiltrados.length} compañeros`);
+        }
+
+        function createCompanionCard(compañero) {
+            const card = document.createElement('div');
+            card.className = 'companion-card';
+            card.onclick = () => verPerfilCompanero(compañero.id);
+            
+            card.innerHTML = `
+                <div class="companion-header">
+                    <img src="${compañero.avatar}" alt="${compañero.nombre}" class="companion-avatar">
+                    <div class="companion-info">
+                        <h4>${compañero.nombre}</h4>
+                        <p>${compañero.area}</p>
+                        <span class="status-badge ${compañero.estado}">${compañero.estado}</span>
+                    </div>
+                </div>
+                <div class="companion-stats">
+                    <span><i class="fas fa-tasks"></i> ${compañero.tareasActivas} tareas</span>
+                    <span><i class="fas fa-project-diagram"></i> ${compañero.proyectos} proyectos</span>
+                </div>
+                <div class="companion-actions">
+                    <button class="btn-small" onclick="event.stopPropagation(); abrirChat(${compañero.id})">
+                        <i class="fas fa-comments"></i> Chat
+                    </button>
+                    <button class="btn-small" onclick="event.stopPropagation(); enviarEmail(${compañero.id})">
+                        <i class="fas fa-envelope"></i> Email
+                    </button>
+                </div>
+            `;
+            
+            return card;
+        }
+
+        function verPerfilCompanero(id) {
+            const compañero = compañeros.find(c => c.id === id);
+            if (compañero) {
+                showToast(`👤 ${compañero.nombre}\n📧 ${compañero.email}\n🏢 ${compañero.area}\n📊 Estado: ${compañero.estado}\n📋 Tareas: ${compañero.tareasActivas}\n🚀 Proyectos: ${compañero.proyectos}`, 'info', 6000);
+            }
+        }
+
+        function abrirChat(id) {
+            const compañero = compañeros.find(c => c.id === id);
+            if (compañero) {
+                showToast(`💬 Chat iniciado con ${compañero.nombre}`, 'success', 3000);
+            }
+        }
+
+        function enviarEmail(id) {
+            const compañero = compañeros.find(c => c.id === id);
+            if (compañero) {
+                showToast(`📧 Email enviado a ${compañero.email}`, 'success', 3000);
+            }
+        }
+
+        function logout() {
+            if (confirm('¿Estás seguro de que quieres cerrar sesión?')) {
+                localStorage.removeItem('currentUser');
+                showToast('👋 Sesión cerrada correctamente', 'success', 2000);
+                setTimeout(() => {
+                    window.location.href = '../login.html';
+                }, 2000);
+            }
+        }
+
+        function showToast(message, type = 'info', duration = 3000) {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toastMessage');
+            
+            toastMessage.textContent = message;
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, duration);
+        }
+
+        // Inicializar aplicación
+        document.addEventListener('DOMContentLoaded', initializeApp);
+    </script>
+</body>
+</html>

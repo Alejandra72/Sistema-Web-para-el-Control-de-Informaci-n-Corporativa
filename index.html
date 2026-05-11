@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TECH GUARDIAN EMPIRE - Soluciones Tecnológicas</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-animation">
+        <div class="floating-circuits"></div>
+        <div class="particles"></div>
+        <div class="grid-overlay"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <div class="logo-container">
+                    <div class="logo-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <span class="logo-text">TGE</span>
+                </div>
+            </div>
+            
+            <div class="nav-menu" id="navMenu">
+                <a href="#inicio" class="nav-link active">Inicio</a>
+                <a href="#nosotros" class="nav-link">Nosotros</a>
+                <a href="#servicios" class="nav-link">Servicios</a>
+                <a href="#contacto" class="nav-link">Contacto</a>
+                <a href="#comunidad" class="nav-link">Comunidad</a>
+            </div>
+            
+            <div class="nav-actions">
+                <a href="login.html" class="btn-login">
+                    <i class="fas fa-sign-in-alt"></i>
+                    Iniciar Sesión
+                </a>
+                <button class="nav-toggle" id="navToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <i class="fas fa-rocket"></i>
+                    <span>Tecnología de Vanguardia</span>
+                </div>
+                
+                <h1 class="hero-title">
+                    Soluciones Tecnológicas para un<br>
+                    <span class="gradient-text">Mundo Digital Más Inteligente</span>
+                </h1>
+                
+                <p class="hero-description">
+                    Transformamos empresas con soluciones tecnológicas innovadoras, 
+                    inteligencia artificial de vanguardia y sistemas corporativos 
+                    que redefinen el futuro del negocio digital.
+                </p>
+                
+                <div class="hero-actions">
+                    <button class="btn-primary" onclick="navigateToLogin()">
+                        <i class="fas fa-sign-in-alt"></i>
+                        Comenzar ahora
+                    </button>
+                    <button class="btn-secondary" onclick="playDemoVideo()">
+                        <i class="fas fa-play-circle"></i>
+                        Ver demo
+                    </button>
+                </div>
+                
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <div class="stat-number" data-count="250M">0</div>
+                        <div class="stat-label">Clientes satisfechos</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" data-count="120k">0</div>
+                        <div class="stat-label">Proyectos completados</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" data-count="5">0</div>
+                        <div class="stat-label">Años de experiencia</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="hero-visual">
+                <div class="holographic-display">
+                    <div class="dashboard-preview">
+                        <div class="screen-content">
+                            <div class="header-bar">
+                                <div class="dots">
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                </div>
+                                <div class="title">TGE Dashboard</div>
+                            </div>
+                            <div class="metrics-grid">
+                                <div class="metric-card glow-purple">
+                                    <div class="metric-value">98.5%</div>
+                                    <div class="metric-label">Uptime</div>
+                                </div>
+                                <div class="metric-card glow-blue">
+                                    <div class="metric-value">2.3M</div>
+                                    <div class="metric-label">Procesos</div>
+                                </div>
+                                <div class="metric-card glow-cyan">
+                                    <div class="metric-value">150K</div>
+                                    <div class="metric-label">Usuarios</div>
+                                </div>
+                            </div>
+                            <div class="chart-area">
+                                <div class="chart-line"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="glow-effect"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="servicios" class="services">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-badge">
+                    <i class="fas fa-cogs"></i>
+                    <span>Nuestros Servicios</span>
+                </div>
+                <h2 class="section-title">
+                    Soluciones <span class="gradient-text">Corporativas</span>
+                </h2>
+                <p class="section-description">
+                    Plataformas integrales diseñadas para maximizar la eficiencia 
+                    y transformar la operación empresarial.
+                </p>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3>Inteligencia Artificial</h3>
+                    <p>Sistemas de IA avanzados para automatización y análisis predictivo.</p>
+                    <div class="service-features">
+                        <span><i class="fas fa-check"></i> Machine Learning</span>
+                        <span><i class="fas fa-check"></i> Procesamiento NLP</span>
+                        <span><i class="fas fa-check"></i> Visión por Computadora</span>
+                    </div>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-shield-virus"></i>
+                    </div>
+                    <h3>Ciberseguridad</h3>
+                    <p>Protección integral de infraestructuras y datos corporativos.</p>
+                    <div class="service-features">
+                        <span><i class="fas fa-check"></i> Seguridad Perimetral</span>
+                        <span><i class="fas fa-check"></i> Monitoreo 24/7</span>
+                        <span><i class="fas fa-check"></i> Respuesta a Incidentes</span>
+                    </div>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-cloud"></i>
+                    </div>
+                    <h3>Cloud Computing</h3>
+                    <p>Infraestructura escalable y soluciones cloud híbridas.</p>
+                    <div class="service-features">
+                        <span><i class="fas fa-check"></i> Migración Cloud</span>
+                        <span><i class="fas fa-check"></i> DevOps Automation</span>
+                        <span><i class="fas fa-check"></i> Microservicios</span>
+                    </div>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Business Intelligence</h3>
+                    <p>Analítica avanzada y dashboards en tiempo real.</p>
+                    <div class="service-features">
+                        <span><i class="fas fa-check"></i> Data Analytics</span>
+                        <span><i class="fas fa-check"></i> KPIs Personalizados</span>
+                        <span><i class="fas fa-check"></i> Reportes Automáticos</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="nosotros" class="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <div class="section-badge">
+                        <i class="fas fa-building"></i>
+                        <span>TECH GUARDIAN EMPIRE</span>
+                    </div>
+                    <h2 class="section-title">
+                        Líderes en <span class="gradient-text">Transformación Digital</span>
+                    </h2>
+                    <p class="section-description">
+                        Somos una empresa tecnológica líder especializada en desarrollar 
+                        soluciones corporativas innovadoras que impulsan la eficiencia 
+                        operativa y el crecimiento empresarial.
+                    </p>
+                    
+                    <div class="about-features">
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-award"></i>
+                            </div>
+                            <div class="feature-content">
+                                <h4>Excelencia Reconocida</h4>
+                                <p>Premios internacionales en innovación tecnológica.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="feature-content">
+                                <h4>Equipo Experto</h4>
+                                <p>Más de 500 especialistas certificados globalmente.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-globe"></i>
+                            </div>
+                            <div class="feature-content">
+                                <h4>Presencia Global</h4>
+                                <p>Operaciones en más de 30 países.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="about-visual">
+                    <div class="tech-showcase">
+                        <div class="floating-elements">
+                            <div class="tech-item" style="--delay: 0s">
+                                <i class="fas fa-robot"></i>
+                            </div>
+                            <div class="tech-item" style="--delay: 1s">
+                                <i class="fas fa-database"></i>
+                            </div>
+                            <div class="tech-item" style="--delay: 2s">
+                                <i class="fas fa-network-wired"></i>
+                            </div>
+                            <div class="tech-item" style="--delay: 3s">
+                                <i class="fas fa-microchip"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contacto" class="contact">
+        <div class="container">
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="section-badge">
+                        <i class="fas fa-envelope"></i>
+                        <span>Contacto</span>
+                    </div>
+                    <h2 class="section-title">
+                        Conecta con <span class="gradient-text">Nuestros Expertos</span>
+                    </h2>
+                    <p class="section-description">
+                        Estamos listos para transformar tu negocio con soluciones tecnológicas de vanguardia.
+                    </p>
+                    
+                    <div class="contact-methods">
+                        <div class="contact-method">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h4>Email Corporativo</h4>
+                                <p>contacto@techguardianempire.com</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-method">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h4>Línea Directa</h4>
+                                <p>+1 (555) 123-4567</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-method">
+                            <div class="contact-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h4>Sede Principal</h4>
+                                <p>San Francisco, CA 94105</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="contact-form-container">
+                    <form class="contact-form" id="contactForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="name">Nombre Completo</label>
+                                <input type="text" id="name" name="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email Corporativo</label>
+                                <input type="email" id="email" name="email" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="company">Empresa</label>
+                            <input type="text" id="company" name="company" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="service">Servicio de Interés</label>
+                            <select id="service" name="service" required>
+                                <option value="">Selecciona un servicio</option>
+                                <option value="ia">Inteligencia Artificial</option>
+                                <option value="security">Ciberseguridad</option>
+                                <option value="cloud">Cloud Computing</option>
+                                <option value="bi">Business Intelligence</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">Mensaje</label>
+                            <textarea id="message" name="message" rows="4" required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn-primary">
+                            <i class="fas fa-paper-plane"></i>
+                            Enviar Mensaje
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Community Section -->
+    <section id="comunidad" class="community">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-badge">
+                    <i class="fas fa-users"></i>
+                    <span>Comunidad</span>
+                </div>
+                <h2 class="section-title">
+                    Únete a Nuestra <span class="gradient-text">Comunidad Tecnológica</span>
+                </h2>
+                <p class="section-description">
+                    Conecta con profesionales, comparte conocimiento y accede a recursos exclusivos.
+                </p>
+            </div>
+            
+            <div class="community-stats">
+                <div class="community-stat">
+                    <div class="stat-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-number">50K+</div>
+                        <div class="stat-label">Miembros Activos</div>
+                    </div>
+                </div>
+                
+                <div class="community-stat">
+                    <div class="stat-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-number">1000+</div>
+                        <div class="stat-label">Proyectos Open Source</div>
+                    </div>
+                </div>
+                
+                <div class="community-stat">
+                    <div class="stat-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-number">500+</div>
+                        <div class="stat-label">Cursos y Tutoriales</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="community-actions">
+                <button class="btn-primary">
+                    <i class="fab fa-discord"></i>
+                    Unirse a Discord
+                </button>
+                <button class="btn-secondary">
+                    <i class="fab fa-github"></i>
+                    Ver GitHub
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo-container">
+                        <div class="logo-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <span class="logo-text">TGE</span>
+                    </div>
+                    <p>TECH GUARDIAN EMPIRE</p>
+                    <p class="footer-tagline">Transformando el futuro digital</p>
+                </div>
+                
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4>Servicios</h4>
+                        <a href="#servicios">Inteligencia Artificial</a>
+                        <a href="#servicios">Ciberseguridad</a>
+                        <a href="#servicios">Cloud Computing</a>
+                        <a href="#servicios">Business Intelligence</a>
+                    </div>
+                    
+                    <div class="footer-column">
+                        <h4>Empresa</h4>
+                        <a href="#nosotros">Sobre Nosotros</a>
+                        <a href="#contacto">Contacto</a>
+                        <a href="#comunidad">Comunidad</a>
+                        <a href="#">Carreras</a>
+                    </div>
+                    
+                    <div class="footer-column">
+                        <h4>Legal</h4>
+                        <a href="#">Política de Privacidad</a>
+                        <a href="#">Términos de Servicio</a>
+                        <a href="#">Política de Cookies</a>
+                        <a href="#">Cumplimiento</a>
+                    </div>
+                </div>
+                
+                <div class="footer-social">
+                    <h4>Conecta con Nosotros</h4>
+                    <div class="social-links">
+                        <a href="#" class="social-link">
+                            <i class="fab fa-linkedin"></i>
+                        </a>
+                        <a href="#" class="social-link">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="social-link">
+                            <i class="fab fa-github"></i>
+                        </a>
+                        <a href="#" class="social-link">
+                            <i class="fab fa-discord"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 TECH GUARDIAN EMPIRE. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+</body>
+</html>

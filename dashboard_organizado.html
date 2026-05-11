@@ -1,0 +1,1281 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TECH GUARDIAN EMPIRE - Dashboard Corporativo</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0f0f0f;
+            color: #ffffff;
+            line-height: 1.6;
+        }
+
+        .dashboard-container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header Principal */
+        .main-header {
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #a855f7 100%);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 20px 40px rgba(139, 92, 246, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .main-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 60%;
+            height: 200%;
+            background: rgba(255, 255, 255, 0.05);
+            transform: rotate(45deg);
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .header-left {
+            flex: 1;
+        }
+
+        .company-name {
+            font-size: 3em;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .welcome-message {
+            font-size: 1.4em;
+            margin-bottom: 10px;
+            opacity: 0.95;
+        }
+
+        .system-status {
+            font-size: 1.1em;
+            opacity: 0.85;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px 25px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        .user-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .user-info {
+            text-align: right;
+        }
+
+        .user-name {
+            font-size: 1.2em;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .user-role {
+            font-size: 0.9em;
+            opacity: 0.8;
+        }
+
+        .logout-btn {
+            background: rgba(239, 68, 68, 0.9);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .logout-btn:hover {
+            background: #dc2626;
+            transform: translateY(-2px);
+        }
+
+        /* Navegación Superior */
+        .top-nav {
+            background: rgba(30, 30, 30, 0.95);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 30px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(139, 92, 246, 0.2);
+        }
+
+        .nav-items {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .nav-item {
+            padding: 12px 25px;
+            background: rgba(139, 92, 246, 0.1);
+            border: 2px solid rgba(139, 92, 246, 0.3);
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 15px;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-item:hover, .nav-item.active {
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            border-color: #8b5cf6;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(139, 92, 246, 0.4);
+        }
+
+        /* Grid Principal del Dashboard */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        /* Tarjetas de Estadísticas */
+        .stat-card {
+            background: linear-gradient(135deg, rgba(30, 30, 30, 0.95), rgba(40, 40, 40, 0.95));
+            border: 1px solid rgba(139, 92, 246, 0.2);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #6366f1, #8b5cf6, #a855f7);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(139, 92, 246, 0.3);
+            border-color: #8b5cf6;
+        }
+
+        .stat-icon {
+            font-size: 3em;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-number {
+            font-size: 3.5em;
+            font-weight: bold;
+            color: #8b5cf6;
+            margin-bottom: 10px;
+            text-shadow: 0 0 20px rgba(139, 92, 246, 0.5);
+        }
+
+        .stat-label {
+            font-size: 1.2em;
+            color: #e0e0e0;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        .stat-change {
+            display: inline-block;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: 600;
+        }
+
+        .stat-change.positive {
+            background: rgba(16, 185, 129, 0.2);
+            color: #10b981;
+        }
+
+        .stat-change.negative {
+            background: rgba(239, 68, 68, 0.2);
+            color: #ef4444;
+        }
+
+        /* Sección de Contenido Principal */
+        .main-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        /* Panel de Gráficas */
+        .chart-panel {
+            background: rgba(30, 30, 30, 0.95);
+            border: 1px solid rgba(139, 92, 246, 0.2);
+            border-radius: 20px;
+            padding: 30px;
+            backdrop-filter: blur(10px);
+        }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .panel-title {
+            font-size: 1.5em;
+            color: #8b5cf6;
+            font-weight: bold;
+        }
+
+        .period-selector {
+            display: flex;
+            gap: 10px;
+        }
+
+        .period-btn {
+            padding: 8px 15px;
+            background: rgba(139, 92, 246, 0.1);
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            border-radius: 20px;
+            color: #8b5cf6;
+            cursor: pointer;
+            font-size: 0.85em;
+            transition: all 0.3s;
+        }
+
+        .period-btn:hover, .period-btn.active {
+            background: #8b5cf6;
+            color: #000;
+        }
+
+        .chart-container {
+            height: 300px;
+            margin-bottom: 20px;
+        }
+
+        /* Panel de Actividad */
+        .activity-panel {
+            background: rgba(30, 30, 30, 0.95);
+            border: 1px solid rgba(139, 92, 246, 0.2);
+            border-radius: 20px;
+            padding: 30px;
+            backdrop-filter: blur(10px);
+        }
+
+        .activity-list {
+            max-height: 350px;
+            overflow-y: auto;
+        }
+
+        .activity-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            margin-bottom: 15px;
+            background: rgba(139, 92, 246, 0.05);
+            border-radius: 12px;
+            transition: all 0.3s;
+            border-left: 3px solid transparent;
+        }
+
+        .activity-item:hover {
+            background: rgba(139, 92, 246, 0.1);
+            transform: translateX(5px);
+            border-left-color: #8b5cf6;
+        }
+
+        .activity-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2em;
+            flex-shrink: 0;
+        }
+
+        .activity-content {
+            flex: 1;
+        }
+
+        .activity-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #e0e0e0;
+        }
+
+        .activity-time {
+            font-size: 0.85em;
+            color: #999;
+        }
+
+        /* Panel de Reuniones */
+        .meetings-panel {
+            background: rgba(30, 30, 30, 0.95);
+            border: 1px solid rgba(139, 92, 246, 0.2);
+            border-radius: 20px;
+            padding: 30px;
+            backdrop-filter: blur(10px);
+            margin-bottom: 30px;
+        }
+
+        .meeting-item {
+            background: rgba(139, 92, 246, 0.05);
+            border-left: 4px solid #8b5cf6;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            transition: all 0.3s;
+        }
+
+        .meeting-item:hover {
+            background: rgba(139, 92, 246, 0.1);
+            transform: translateX(5px);
+        }
+
+        .meeting-time {
+            font-size: 1.1em;
+            font-weight: bold;
+            color: #8b5cf6;
+            margin-bottom: 10px;
+        }
+
+        .meeting-title {
+            font-size: 1.1em;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #e0e0e0;
+        }
+
+        .meeting-participants {
+            font-size: 0.9em;
+            color: #999;
+            margin-bottom: 10px;
+        }
+
+        .meeting-location {
+            font-size: 0.85em;
+            color: #666;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* Panel de Métricas Corporativas */
+        .metrics-panel {
+            background: rgba(30, 30, 30, 0.95);
+            border: 1px solid rgba(139, 92, 246, 0.2);
+            border-radius: 20px;
+            padding: 30px;
+            backdrop-filter: blur(10px);
+            margin-bottom: 30px;
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .metric-item {
+            text-align: center;
+            padding: 20px;
+            background: rgba(139, 92, 246, 0.05);
+            border-radius: 12px;
+            transition: all 0.3s;
+        }
+
+        .metric-item:hover {
+            background: rgba(139, 92, 246, 0.1);
+            transform: translateY(-3px);
+        }
+
+        .metric-value {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #8b5cf6;
+            margin-bottom: 10px;
+        }
+
+        .metric-label {
+            font-size: 1em;
+            color: #e0e0e0;
+            margin-bottom: 5px;
+        }
+
+        .metric-description {
+            font-size: 0.85em;
+            color: #999;
+        }
+
+        /* Panel de Acciones Rápidas */
+        .actions-panel {
+            background: rgba(30, 30, 30, 0.95);
+            border: 1px solid rgba(139, 92, 246, 0.2);
+            border-radius: 20px;
+            padding: 30px;
+            backdrop-filter: blur(10px);
+        }
+
+        .actions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .action-btn {
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: white;
+            border: none;
+            padding: 15px 20px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .action-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(139, 92, 246, 0.4);
+        }
+
+        /* Contenido de Tabs */
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Tarjetas de Contenido */
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 25px;
+        }
+
+        .content-card {
+            background: rgba(30, 30, 30, 0.95);
+            border: 1px solid rgba(139, 92, 246, 0.2);
+            border-radius: 20px;
+            padding: 30px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s;
+        }
+
+        .content-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(139, 92, 246, 0.3);
+            border-color: #8b5cf6;
+        }
+
+        .content-card h3 {
+            color: #8b5cf6;
+            margin-bottom: 15px;
+            font-size: 1.4em;
+        }
+
+        .content-card p {
+            color: #e0e0e0;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: 600;
+            margin: 5px;
+            text-transform: uppercase;
+        }
+
+        .badge-urgente { background: linear-gradient(135deg, #ef4444, #dc2626); color: white; }
+        .badge-alta { background: linear-gradient(135deg, #f59e0b, #d97706); color: white; }
+        .badge-media { background: linear-gradient(135deg, #8b5cf6, #6366f1); color: white; }
+        .badge-baja { background: linear-gradient(135deg, #6b7280, #4b5563); color: white; }
+        .badge-activo { background: linear-gradient(135deg, #10b981, #059669); color: white; }
+        .badge-ocupado { background: linear-gradient(135deg, #f59e0b, #d97706); color: white; }
+        .badge-inactivo { background: linear-gradient(135deg, #ef4444, #dc2626); color: white; }
+        .badge-en-progreso { background: linear-gradient(135deg, #3b82f6, #2563eb); color: white; }
+        .badge-pendiente { background: linear-gradient(135deg, #6b7280, #4b5563); color: white; }
+        .badge-completada { background: linear-gradient(135deg, #10b981, #059669); color: white; }
+        .badge-crítico { background: linear-gradient(135deg, #dc2626, #b91c1c); color: white; }
+        .badge-resuelto { background: linear-gradient(135deg, #10b981, #059669); color: white; }
+
+        .progress-bar {
+            width: 100%;
+            height: 12px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 6px;
+            overflow: hidden;
+            margin: 15px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #6366f1, #8b5cf6, #a855f7);
+            border-radius: 6px;
+            transition: width 0.3s ease;
+            position: relative;
+        }
+
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .meta-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 15px 0;
+            font-size: 0.9em;
+            color: #999;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 15px;
+        }
+
+        .skill-tag {
+            background: rgba(139, 92, 246, 0.2);
+            color: #8b5cf6;
+            padding: 6px 12px;
+            border-radius: 15px;
+            font-size: 0.85em;
+            border: 1px solid rgba(139, 92, 246, 0.3);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .dashboard-grid {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .dashboard-container {
+                padding: 10px;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .company-name {
+                font-size: 2em;
+            }
+            
+            .nav-items {
+                flex-direction: column;
+            }
+            
+            .nav-item {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .dashboard-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Header Principal -->
+        <header class="main-header">
+            <div class="header-content">
+                <div class="header-left">
+                    <div class="company-name">🛡️ TECH GUARDIAN EMPIRE</div>
+                    <div class="welcome-message">¡Bienvenido de nuevo, <span id="userName">Admin</span>!</div>
+                    <div class="system-status">
+                        <i class="fas fa-circle" style="color: #10b981;"></i> Sistema Operativo • 
+                        <i class="fas fa-server" style="color: #8b5cf6;"></i> Todos los servicios en línea • 
+                        <i class="fas fa-clock" style="color: #f59e0b;"></i> Última actualización: <span id="lastUpdate">Hace 2 minutos</span>
+                    </div>
+                </div>
+                <div class="header-right">
+                    <div class="user-profile">
+                        <img src="https://picsum.photos/seed/admin/60/60" alt="Usuario" class="user-avatar">
+                        <div class="user-info">
+                            <div class="user-name">Admin User</div>
+                            <div class="user-role">Administrador del Sistema</div>
+                        </div>
+                    </div>
+                    <button class="logout-btn" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i> Cerrar Sesión
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navegación Superior -->
+        <nav class="top-nav">
+            <div class="nav-items">
+                <div class="nav-item active" onclick="showTab('dashboard')">
+                    <i class="fas fa-home"></i> Dashboard Principal
+                </div>
+                <div class="nav-item" onclick="showTab('companeros')">
+                    <i class="fas fa-users"></i> Equipo (50)
+                </div>
+                <div class="nav-item" onclick="showTab('tareas')">
+                    <i class="fas fa-tasks"></i> Tareas (12)
+                </div>
+                <div class="nav-item" onclick="showTab('proyectos')">
+                    <i class="fas fa-project-diagram"></i> Proyectos (12)
+                </div>
+                <div class="nav-item" onclick="showTab('ayuda')">
+                    <i class="fas fa-life-ring"></i> Soporte (10)
+                </div>
+            </div>
+        </nav>
+
+        <!-- Dashboard Principal -->
+        <div id="dashboard" class="tab-content active">
+            <!-- Estadísticas Principales -->
+            <div class="dashboard-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-number">50</div>
+                    <div class="stat-label">👥 Compañeros Activos</div>
+                    <div class="stat-change positive">+5% este mes</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-tasks"></i>
+                    </div>
+                    <div class="stat-number">12</div>
+                    <div class="stat-label">📋 Tareas Activas</div>
+                    <div class="stat-change positive">+8% esta semana</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-project-diagram"></i>
+                    </div>
+                    <div class="stat-number">12</div>
+                    <div class="stat-label">🚀 Proyectos Estratégicos</div>
+                    <div class="stat-change positive">+2 nuevos</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-life-ring"></i>
+                    </div>
+                    <div class="stat-number">10</div>
+                    <div class="stat-label">🎫 Tickets de Soporte</div>
+                    <div class="stat-change negative">-15% tiempo resolución</div>
+                </div>
+            </div>
+
+            <!-- Contenido Principal -->
+            <div class="main-content">
+                <!-- Panel de Gráficas -->
+                <div class="chart-panel">
+                    <div class="panel-header">
+                        <div class="panel-title">📊 Rendimiento Corporativo</div>
+                        <div class="period-selector">
+                            <button class="period-btn active">Semana</button>
+                            <button class="period-btn">Mes</button>
+                            <button class="period-btn">Trimestre</button>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="performanceChart"></canvas>
+                    </div>
+                    <div class="panel-header" style="margin-top: 30px;">
+                        <div class="panel-title">📈 Distribución de Proyectos</div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="projectsChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Panel de Actividad -->
+                <div class="activity-panel">
+                    <div class="panel-header">
+                        <div class="panel-title">🔥 Actividad Reciente</div>
+                    </div>
+                    <div class="activity-list" id="activityList">
+                        <!-- Actividad se cargará dinámicamente -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Panel de Reuniones -->
+            <div class="meetings-panel">
+                <div class="panel-header">
+                    <div class="panel-title">📅 Reuniones Programadas Hoy</div>
+                </div>
+                <div id="meetingsList">
+                    <!-- Reuniones se cargarán dinámicamente -->
+                </div>
+            </div>
+
+            <!-- Panel de Métricas Corporativas -->
+            <div class="metrics-panel">
+                <div class="panel-header">
+                    <div class="panel-title">📊 Métricas Corporativas Clave</div>
+                </div>
+                <div class="metrics-grid">
+                    <div class="metric-item">
+                        <div class="metric-value">87%</div>
+                        <div class="metric-label">Productividad</div>
+                        <div class="metric-description">Tasa de completion general</div>
+                    </div>
+                    <div class="metric-item">
+                        <div class="metric-value">92%</div>
+                        <div class="metric-label">Satisfacción</div>
+                        <div class="metric-description">Encuesta de empleados</div>
+                    </div>
+                    <div class="metric-item">
+                        <div class="metric-value">$2.5M</div>
+                        <div class="metric-label">Presupuesto Total</div>
+                        <div class="metric-description">Proyectos activos</div>
+                    </div>
+                    <div class="metric-item">
+                        <div class="metric-value">24/7</div>
+                        <div class="metric-label">Uptime</div>
+                        <div class="metric-description">Disponibilidad del sistema</div>
+                    </div>
+                    <div class="metric-item">
+                        <div class="metric-value">4.8</div>
+                        <div class="metric-label">Rating</div>
+                        <div class="metric-description">Calidad del servicio</div>
+                    </div>
+                    <div class="metric-item">
+                        <div class="metric-value">156</div>
+                        <div class="metric-label">Clientes</div>
+                        <div class="metric-description">Activos este mes</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Panel de Acciones Rápidas -->
+            <div class="actions-panel">
+                <div class="panel-header">
+                    <div class="panel-title">⚡ Acciones Rápidas</div>
+                </div>
+                <div class="actions-grid">
+                    <button class="action-btn" onclick="showTab('tareas')">
+                        <i class="fas fa-plus"></i> Nueva Tarea
+                    </button>
+                    <button class="action-btn" onclick="showTab('proyectos')">
+                        <i class="fas fa-plus"></i> Nuevo Proyecto
+                    </button>
+                    <button class="action-btn" onclick="showTab('ayuda')">
+                        <i class="fas fa-plus"></i> Solicitar Soporte
+                    </button>
+                    <button class="action-btn" onclick="generateReport()">
+                        <i class="fas fa-download"></i> Generar Reporte
+                    </button>
+                    <button class="action-btn" onclick="scheduleMeeting()">
+                        <i class="fas fa-calendar"></i> Programar Reunión
+                    </button>
+                    <button class="action-btn" onclick="viewAnalytics()">
+                        <i class="fas fa-chart-line"></i> Ver Analytics
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Compañeros -->
+        <div id="companeros" class="tab-content">
+            <div class="panel-header" style="margin-bottom: 30px;">
+                <div class="panel-title">👥 Equipo de 50 Profesionales Corporativos</div>
+            </div>
+            <div class="content-grid" id="companerosGrid">
+                <!-- Compañeros se cargarán dinámicamente -->
+            </div>
+        </div>
+
+        <!-- Tareas -->
+        <div id="tareas" class="tab-content">
+            <div class="panel-header" style="margin-bottom: 30px;">
+                <div class="panel-title">📋 12 Tareas Corporativas Activas</div>
+            </div>
+            <div class="content-grid" id="tasksGrid">
+                <!-- Tareas se cargarán dinámicamente -->
+            </div>
+        </div>
+
+        <!-- Proyectos -->
+        <div id="proyectos" class="tab-content">
+            <div class="panel-header" style="margin-bottom: 30px;">
+                <div class="panel-title">🚀 12 Proyectos Estratégicos Corporativos</div>
+            </div>
+            <div class="content-grid" id="projectsGrid">
+                <!-- Proyectos se cargarán dinámicamente -->
+            </div>
+        </div>
+
+        <!-- Ayuda -->
+        <div id="ayuda" class="tab-content">
+            <div class="panel-header" style="margin-bottom: 30px;">
+                <div class="panel-title">🆘 10 Tickets de Soporte Activos</div>
+            </div>
+            <div class="content-grid" id="helpGrid">
+                <!-- Ayudas se cargarán dinámicamente -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Datos Corporativos Expandidos
+        const compañeros = [
+            { id: 1, nombre: "Carlos Mendoza", email: "carlos.mendoza@tge.co", area: "Dirección y Gerencia", avatar: "https://picsum.photos/seed/carlos/40/40", estado: "activo", tareasActivas: 3, proyectos: 2, habilidades: ["Liderazgo", "Gestión", "Estrategia"], rendimiento: "95%" },
+            { id: 2, nombre: "Laura Torres", email: "laura.torres@tge.co", area: "Dirección y Gerencia", avatar: "https://picsum.photos/seed/laura/40/40", estado: "ocupado", tareasActivas: 5, proyectos: 3, habilidades: ["Planificación", "Análisis", "Comunicación"], rendimiento: "88%" },
+            { id: 3, nombre: "Andrés Gómez", email: "andres.gomez@tge.co", area: "Finanzas", avatar: "https://picsum.photos/seed/andres/40/40", estado: "activo", tareasActivas: 7, proyectos: 4, habilidades: ["Finanzas", "Presupuestos", "Control"], rendimiento: "92%" },
+            { id: 4, nombre: "Sofía Ruiz", email: "sofia.ruiz@tge.co", area: "Recursos Humanos", avatar: "https://picsum.photos/seed/sofia/40/40", estado: "inactivo", tareasActivas: 2, proyectos: 1, habilidades: ["RRHH", "Talento", "Cultura"], rendimiento: "85%" },
+            { id: 5, nombre: "Valeria Moreno", email: "valeria.moreno@tge.co", area: "Producto", avatar: "https://picsum.photos/seed/valeria/40/40", estado: "ocupado", tareasActivas: 6, proyectos: 3, habilidades: ["Product Management", "UX Research", "Agile"], rendimiento: "90%" },
+            { id: 6, nombre: "Sebastián Ramírez", email: "sebastian.ramirez@tge.co", area: "Producto", avatar: "https://picsum.photos/seed/sebastian/40/40", estado: "activo", tareasActivas: 4, proyectos: 2, habilidades: ["Market Research", "Data Analysis", "Roadmapping"], rendimiento: "87%" },
+            { id: 7, nombre: "Mariana Castro", email: "mariana.castro@tge.co", area: "Diseño", avatar: "https://picsum.photos/seed/mariana/40/40", estado: "ocupado", tareasActivas: 8, proyectos: 4, habilidades: ["UI Design", "Figma", "Design Systems"], rendimiento: "93%" },
+            { id: 8, nombre: "Gabriela Álvarez", email: "gabriela.alvarez@tge.co", area: "Ingeniería Backend", avatar: "https://picsum.photos/seed/gabriela/40/40", estado: "activo", tareasActivas: 6, proyectos: 3, habilidades: ["Node.js", "MongoDB", "Microservices"], rendimiento: "89%" },
+            { id: 9, nombre: "Isabella Cortes", email: "isabella.cortes@tge.co", area: "Ingeniería Frontend", avatar: "https://picsum.photos/seed/isabella/40/40", estado: "ocupado", tareasActivas: 7, proyectos: 3, habilidades: ["React", "TypeScript", "Redux"], rendimiento: "91%" },
+            { id: 10, nombre: "Emmanuel Delgado", email: "emmanuel.delgado@tge.co", area: "Ingeniería Frontend", avatar: "https://picsum.photos/seed/emmanuel/40/40", estado: "activo", tareasActivas: 5, proyectos: 2, habilidades: ["Vue.js", "JavaScript", "CSS"], rendimiento: "86%" }
+        ];
+
+        const tareas = [
+            { id: 1, titulo: "Actualizar reportes financieros Q2", descripcion: "Preparar y presentar reportes financieros del segundo trimestre. Incluir análisis de ingresos, egresos y proyecciones para la junta directiva.", prioridad: "urgente", estado: "en-progreso", progreso: 75, fechaLimite: "2024-05-15T17:00", asignadoA: "Carlos Mendoza", categoria: "Financias", impacto: "Alto" },
+            { id: 2, titulo: "Revisar incidencias de seguridad críticas", descripcion: "Analizar y resolver incidencias críticas de seguridad detectadas en el sistema. Aplicar parches necesarios y documentar hallazgos.", prioridad: "urgente", estado: "pendiente", progreso: 30, fechaLimite: "2024-05-12T10:00", asignadoA: "Valentina Herrera", categoria: "Seguridad", impacto: "Crítico" },
+            { id: 3, titulo: "Reunión semanal de seguimiento", descripcion: "Reunión semanal de seguimiento de proyectos. Revisar avances, bloqueos y próximos entregables con todos los líderes de equipo.", prioridad: "alta", estado: "completada", progreso: 100, fechaLimite: "2024-05-10T14:00", asignadoA: "Laura Torres", categoria: "Gestión", impacto: "Medio" },
+            { id: 4, titulo: "Optimización de base de datos principal", descripcion: "Realizar mantenimiento y actualización de la base de datos principal. Optimizar índices, limpiar registros obsoletos y mejorar rendimiento.", prioridad: "alta", estado: "en-progreso", progreso: 60, fechaLimite: "2024-05-18T23:59", asignadoA: "Gabriela Álvarez", categoria: "Base de Datos", impacto: "Alto" },
+            { id: 5, titulo: "Implementar sistema de IA corporativa", descripcion: "Desarrollar módulo de inteligencia artificial para análisis predictivo y automatización de procesos de negocio.", prioridad: "media", estado: "pendiente", progreso: 15, fechaLimite: "2024-05-25T17:00", asignadoA: "Andrés Gómez", categoria: "Innovación", impacto: "Alto" },
+            { id: 6, titulo: "Auditoría completa de cumplimiento GDPR", descripcion: "Realizar auditoría completa de cumplimiento de regulaciones GDPR. Documentar hallazgos y crear plan de acción correctivo.", prioridad: "alta", estado: "pendiente", progreso: 20, fechaLimite: "2024-05-20T12:00", asignadoA: "Daniela Fernández", categoria: "Legal", impacto: "Crítico" }
+        ];
+
+        const proyectos = [
+            { id: 1, nombre: "Sistema de IA Corporativa", descripcion: "Implementación de plataforma de inteligencia artificial para análisis predictivo, automatización de procesos y toma de decisiones basada en datos.", categoria: "Innovación", estado: "en-progreso", progreso: 65, miembros: 12, diasRestantes: 25, presupuesto: "$250,000", responsable: "Carlos Mendoza", roi: "145%" },
+            { id: 2, nombre: "Plataforma de Seguridad TGE", descripcion: "Desarrollo de sistema integral de ciberseguridad con monitoreo en tiempo real, detección de amenazas y respuesta automática.", categoria: "Seguridad", estado: "en-progreso", progreso: 40, miembros: 8, diasRestantes: 35, presupuesto: "$180,000", responsable: "Valentina Herrera", roi: "200%" },
+            { id: 3, nombre: "Dashboard Analytics Avanzado", descripcion: "Creación de dashboard interactivo con visualización de datos en tiempo real, KPIs personalizables y reportes automáticos.", categoria: "Analytics", estado: "activo", progreso: 85, miembros: 6, diasRestantes: 10, presupuesto: "$95,000", responsable: "Sebastián Ramírez", roi: "180%" },
+            { id: 4, nombre: "Sistema de Control Empresarial", descripcion: "Plataforma integrada para gestión de procesos, control de calidad y seguimiento de métricas corporativas en tiempo real.", categoria: "Gestión", estado: "en-progreso", progreso: 55, miembros: 10, diasRestantes: 45, presupuesto: "$320,000", responsable: "Laura Torres", roi: "125%" },
+            { id: 5, nombre: "Modernización de Infraestructura Cloud", descripcion: "Migración completa de sistemas on-premise a AWS con arquitectura serverless y microservicios escalables.", categoria: "Infraestructura", estado: "activo", progreso: 70, miembros: 7, diasRestantes: 20, presupuesto: "$450,000", responsable: "Emmanuel Delgado", roi: "160%" },
+            { id: 6, nombre: "Portal de Clientes Corporativo", descripcion: "Desarrollo de portal web para clientes con acceso a servicios, facturación electrónica y soporte integrado.", categoria: "Clientes", estado: "en-progreso", progreso: 45, miembros: 5, diasRestantes: 30, presupuesto: "$150,000", responsable: "Mariana Castro", roi: "190%" }
+        ];
+
+        const solicitudesAyuda = [
+            { id: 1, titulo: "Ticket #001 - Caída de Servidor Principal", descripcion: "El servidor web principal está caído desde hace 30 minutos. Afectando a todos los usuarios del portal corporativo. Se requiere intervención urgente.", prioridad: "crítico", estado: "en-progreso", categoria: "Infraestructura", ticketId: "INF-2024-001", asignadoA: "Emmanuel Delgado", tiempoRespuesta: "5 minutos" },
+            { id: 2, titulo: "Ticket #002 - Problema con Login OAuth", descripcion: "Los usuarios no pueden iniciar sesión mediante el sistema OAuth de Google. Error en el token de autenticación.", prioridad: "alto", estado: "pendiente", categoria: "Autenticación", ticketId: "AUTH-2024-002", asignadoA: "Gabriela Álvarez", tiempoRespuesta: "15 minutos" },
+            { id: 3, titulo: "Ticket #003 - Lentitud en Dashboard Analytics", descripcion: "El dashboard de analytics está tardando más de 30 segundos en cargar. Necesito optimización de consultas y caché.", prioridad: "medio", estado: "resuelto", categoria: "Rendimiento", ticketId: "PERF-2024-003", asignadoA: "Sebastián Ramírez", tiempoRespuesta: "2 horas" },
+            { id: 4, titulo: "Ticket #004 - Error en Exportación de Reportes", descripcion: "La función de exportación de reportes a PDF está generando archivos corruptos. Los usuarios no pueden descargar los reportes financieros.", prioridad: "alto", estado: "en-progreso", categoria: "Reportes", ticketId: "REP-2024-004", asignadoA: "Isabella Cortes", tiempoRespuesta: "30 minutos" },
+            { id: 5, titulo: "Ticket #005 - Sincronización de Calendario", descripcion: "El calendario corporativo no está sincronizando con Outlook. Los eventos no se actualizan automáticamente.", prioridad: "medio", estado: "pendiente", categoria: "Integración", ticketId: "INT-2024-005", asignadoA: "Samuel Gutierrez", tiempoRespuesta: "1 hora" }
+        ];
+
+        // Actividad Reciente Expandida
+        const actividadReciente = [
+            { icon: "fa-tasks", title: "Carlos Mendoza completó 'Actualizar reportes Q2'", time: "Hace 5 minutos", details: "Reportes financieros enviados a la junta directiva", impact: "Alto" },
+            { icon: "fa-project-diagram", title: "Nuevo proyecto 'Portal Clientes' iniciado", time: "Hace 15 minutos", details: "Fase de planeación completada, equipo asignado", impact: "Medio" },
+            { icon: "fa-users", title: "Valeria Moreno se unió al equipo de Producto", time: "Hace 30 minutos", details: "Onboarding completado, primer proyecto asignado", impact: "Bajo" },
+            { icon: "fa-life-ring", title: "Ticket #003 resuelto por Sebastián Ramírez", time: "Hace 1 hora", details: "Optimización de dashboard completada con éxito", impact: "Medio" },
+            { icon: "fa-chart-line", title: "Reporte de rendimiento mensual disponible", time: "Hace 2 horas", details: "Métricas de productividad y KPIs actualizados", impact: "Alto" },
+            { icon: "fa-shield-alt", title: "Auditoría de seguridad completada", time: "Hace 3 horas", details: "Todos los sistemas pasaron las verificaciones", impact: "Crítico" },
+            { icon: "fa-database", title: "Base de datos optimizada", time: "Hace 4 horas", details: "Rendimiento mejorado en 40%", impact: "Alto" },
+            { icon: "fa-graduation-cap", title: "Capacitación del equipo completada", time: "Hace 5 horas", details: "15 miembros certificados en nuevas tecnologías", impact: "Medio" }
+        ];
+
+        // Reuniones del Día Expandidas
+        const reunionesHoy = [
+            { tiempo: "09:00 AM", titulo: "Reunión de Liderazgo Estratégico", participantes: "Carlos Mendoza, Laura Torres, Andrés Gómez, Sofía Ruiz", ubicacion: "Sala de Juntas Principal", tipo: "Presencial", duracion: "1 hora" },
+            { tiempo: "11:00 AM", titulo: "Sprint Planning - Equipo Frontend", participantes: "Isabella Cortes, Emmanuel Delgado, Mariana Castro", ubicacion: "Sala de Innovación", tipo: "Híbrida", duracion: "45 minutos" },
+            { tiempo: "02:00 PM", titulo: "Revisión de Seguridad y Cumplimiento", participantes: "Valentina Herrera, Gabriela Álvarez, Daniela Fernández", ubicacion: "Virtual - Zoom", tipo: "Virtual", duracion: "1.5 horas" },
+            { tiempo: "04:00 PM", titulo: "Presentación de Proyectos a Inversores", participantes: "Sebastián Ramírez, Todos los líderes de proyecto", ubicacion: "Auditorio Corporativo", tipo: "Presencial", duracion: "2 horas" }
+        ];
+
+        // Funciones Principales
+        function showTab(tabName) {
+            // Ocultar todos los tabs
+            const tabs = document.querySelectorAll('.tab-content');
+            tabs.forEach(tab => tab.classList.remove('active'));
+            
+            // Quitar active de todos los botones
+            const buttons = document.querySelectorAll('.nav-item');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            
+            // Mostrar tab seleccionado
+            document.getElementById(tabName).classList.add('active');
+            
+            // Agregar active al botón clickeado
+            event.target.classList.add('active');
+            
+            // Cargar datos según el tab
+            if (tabName === 'companeros') {
+                loadCompañeros();
+            } else if (tabName === 'tareas') {
+                loadTareas();
+            } else if (tabName === 'proyectos') {
+                loadProyectos();
+            } else if (tabName === 'ayuda') {
+                loadAyudas();
+            } else if (tabName === 'dashboard') {
+                loadDashboardData();
+            }
+        }
+
+        function loadCompañeros() {
+            const container = document.getElementById('companerosGrid');
+            container.innerHTML = '';
+            
+            compañeros.forEach(compañero => {
+                const card = document.createElement('div');
+                card.className = 'content-card';
+                card.innerHTML = `
+                    <h3>👤 ${compañero.nombre}</h3>
+                    <p><strong>📧 ${compañero.email}</strong><br>🏢 ${compañero.area}<br>📊 Rendimiento: ${compañero.rendimiento}</p>
+                    <span class="badge badge-${compañero.estado}">${compañero.estado}</span>
+                    <div class="meta-info">
+                        <span>📋 ${compañero.tareasActivas} tareas activas</span>
+                        <span>🚀 ${compañero.proyectos} proyectos</span>
+                    </div>
+                    <div class="skills">
+                        ${compañero.habilidades.map(habilidad => `<span class="skill-tag">${habilidad}</span>`).join('')}
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function loadTareas() {
+            const container = document.getElementById('tasksGrid');
+            container.innerHTML = '';
+            
+            tareas.forEach(tarea => {
+                const card = document.createElement('div');
+                card.className = 'content-card';
+                card.innerHTML = `
+                    <h3>📋 ${tarea.titulo}</h3>
+                    <p>${tarea.descripcion}<br><strong>Impacto:</strong> ${tarea.impacto}</p>
+                    <span class="badge badge-${tarea.prioridad}">${tarea.prioridad}</span>
+                    <span class="badge badge-${tarea.estado}">${tarea.estado}</span>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: ${tarea.progreso}%"></div>
+                    </div>
+                    <div class="meta-info">
+                        <span>📅 ${new Date(tarea.fechaLimite).toLocaleDateString()}</span>
+                        <span>👤 ${tarea.asignadoA}</span>
+                        <span>📊 ${tarea.progreso}% completado</span>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function loadProyectos() {
+            const container = document.getElementById('projectsGrid');
+            container.innerHTML = '';
+            
+            proyectos.forEach(proyecto => {
+                const card = document.createElement('div');
+                card.className = 'content-card';
+                card.innerHTML = `
+                    <h3>🚀 ${proyecto.nombre}</h3>
+                    <p>${proyecto.descripcion}<br><strong>ROI:</strong> ${proyecto.roi}</p>
+                    <span class="badge badge-${proyecto.estado}">${proyecto.estado}</span>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: ${proyecto.progreso}%"></div>
+                    </div>
+                    <div class="meta-info">
+                        <span>💰 ${proyecto.presupuesto}</span>
+                        <span>👥 ${proyecto.miembros} miembros</span>
+                        <span>📅 ${proyecto.diasRestantes} días restantes</span>
+                    </div>
+                    <p><strong>👤 Responsable:</strong> ${proyecto.responsable}</p>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function loadAyudas() {
+            const container = document.getElementById('helpGrid');
+            container.innerHTML = '';
+            
+            solicitudesAyuda.forEach(solicitud => {
+                const card = document.createElement('div');
+                card.className = 'content-card';
+                card.innerHTML = `
+                    <h3>🎫 ${solicitud.titulo}</h3>
+                    <p>${solicitud.descripcion}<br><strong>Tiempo de respuesta:</strong> ${solicitud.tiempoRespuesta}</p>
+                    <span class="badge badge-${solicitud.prioridad}">${solicitud.prioridad}</span>
+                    <span class="badge badge-${solicitud.estado}">${solicitud.estado}</span>
+                    <div class="meta-info">
+                        <span>🏷️ ${solicitud.ticketId}</span>
+                        <span>🏢 ${solicitud.categoria}</span>
+                        <span>👤 ${solicitud.asignadoA}</span>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function loadDashboardData() {
+            loadActivity();
+            loadMeetings();
+            initCharts();
+            updateLastUpdateTime();
+        }
+
+        function loadActivity() {
+            const container = document.getElementById('activityList');
+            container.innerHTML = '';
+            
+            actividadReciente.forEach(activity => {
+                const item = document.createElement('div');
+                item.className = 'activity-item';
+                item.innerHTML = `
+                    <div class="activity-icon">
+                        <i class="fas ${activity.icon}"></i>
+                    </div>
+                    <div class="activity-content">
+                        <div class="activity-title">${activity.title}</div>
+                        <div style="font-size: 0.85em; color: #999; margin-bottom: 5px;">${activity.details}</div>
+                        <div class="activity-time">${activity.time} • Impacto: ${activity.impact}</div>
+                    </div>
+                `;
+                container.appendChild(item);
+            });
+        }
+
+        function loadMeetings() {
+            const container = document.getElementById('meetingsList');
+            container.innerHTML = '';
+            
+            reunionesHoy.forEach(reunion => {
+                const item = document.createElement('div');
+                item.className = 'meeting-item';
+                item.innerHTML = `
+                    <div class="meeting-time">${reunion.tiempo} • ${reunion.duracion}</div>
+                    <div class="meeting-title">${reunion.titulo}</div>
+                    <div class="meeting-participants">👥 ${reunion.participantes}</div>
+                    <div class="meeting-location">
+                        <i class="fas fa-${reunion.tipo === 'Virtual' ? 'video' : 'map-marker-alt'}"></i>
+                        ${reunion.ubicacion} • ${reunion.tipo}
+                    </div>
+                `;
+                container.appendChild(item);
+            });
+        }
+
+        function initCharts() {
+            // Gráfica de Rendimiento
+            const ctx1 = document.getElementById('performanceChart').getContext('2d');
+            new Chart(ctx1, {
+                type: 'line',
+                data: {
+                    labels: ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'],
+                    datasets: [{
+                        label: 'Tareas Completadas',
+                        data: [12, 19, 15, 25, 22, 30, 28],
+                        borderColor: '#8b5cf6',
+                        backgroundColor: 'rgba(139, 92, 246, 0.1)',
+                        tension: 0.4,
+                        fill: true
+                    }, {
+                        label: 'Proyectos Activos',
+                        data: [8, 11, 9, 13, 12, 15, 14],
+                        borderColor: '#10b981',
+                        backgroundColor: 'rgba(16, 185, 129, 0.1)',
+                        tension: 0.4,
+                        fill: true
+                    }, {
+                        label: 'Productividad %',
+                        data: [85, 88, 82, 90, 87, 92, 89],
+                        borderColor: '#f59e0b',
+                        backgroundColor: 'rgba(245, 158, 11, 0.1)',
+                        tension: 0.4,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            labels: { color: '#ffffff' }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: { color: 'rgba(255, 255, 255, 0.1)' },
+                            ticks: { color: '#ffffff' }
+                        },
+                        x: {
+                            grid: { color: 'rgba(255, 255, 255, 0.1)' },
+                            ticks: { color: '#ffffff' }
+                        }
+                    }
+                }
+            });
+
+            // Gráfica de Proyectos
+            const ctx2 = document.getElementById('projectsChart').getContext('2d');
+            new Chart(ctx2, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Innovación', 'Seguridad', 'Analytics', 'Gestión', 'Infraestructura', 'Clientes'],
+                    datasets: [{
+                        data: [25, 18, 15, 20, 12, 10],
+                        backgroundColor: [
+                            '#8b5cf6',
+                            '#10b981',
+                            '#f59e0b',
+                            '#3b82f6',
+                            '#ef4444',
+                            '#6b7280'
+                        ],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'right',
+                            labels: { color: '#ffffff' }
+                        }
+                    }
+                }
+            });
+        }
+
+        function updateLastUpdateTime() {
+            const now = new Date();
+            const timeString = now.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
+            document.getElementById('lastUpdate').textContent = `Hace ${timeString}`;
+        }
+
+        function logout() {
+            if (confirm('¿Estás seguro de que quieres cerrar sesión?')) {
+                alert('👋 Sesión cerrada correctamente. ¡Gracias por usar TECH GUARDIAN EMPIRE!');
+                // window.location.href = 'login.html';
+            }
+        }
+
+        function generateReport() {
+            alert('📊 Reporte corporativo generado exitosamente\n\n• Productividad: 87%\n• Satisfacción: 92%\n• Proyectos activos: 12\n• ROI promedio: 165%\n\nEl reporte ha sido enviado a tu correo.');
+        }
+
+        function scheduleMeeting() {
+            alert('📅 Función de programación de reuniones\n\nCaracterísticas disponibles:\n• Integración con calendarios\n• Salas virtuales y presenciales\n• Notificaciones automáticas\n• Grabación de sesiones');
+        }
+
+        function viewAnalytics() {
+            alert('📈 Analytics Avanzado\n\nMétricas disponibles:\n• Análisis de rendimiento\n• KPIs en tiempo real\n• Predicciones de tendencias\n• Reportes personalizados\n• Dashboard ejecutivo');
+        }
+
+        // Inicialización
+        document.addEventListener('DOMContentLoaded', function() {
+            // Cargar usuario desde localStorage
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            if (currentUser) {
+                document.getElementById('userName').textContent = currentUser.nombre || 'Admin';
+            }
+            
+            // Cargar datos del dashboard
+            loadDashboardData();
+            
+            // Actualizar tiempo cada minuto
+            setInterval(updateLastUpdateTime, 60000);
+            
+            console.log('✅ Dashboard Corporativo TECH GUARDIAN EMPIRE cargado exitosamente');
+        });
+    </script>
+</body>
+</html>

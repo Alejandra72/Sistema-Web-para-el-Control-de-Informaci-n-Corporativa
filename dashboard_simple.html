@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TECH GUARDIAN EMPIRE - Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #0a0a0a;
+            color: #ffffff;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px;
+            background: linear-gradient(135deg, #8b5cf6, #6366f1);
+            border-radius: 15px;
+        }
+
+        .header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .nav-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 15px 30px;
+            background: #1a1a1a;
+            color: #ffffff;
+            border: 2px solid #8b5cf6;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .tab-btn:hover {
+            background: #8b5cf6;
+            transform: translateY(-2px);
+        }
+
+        .tab-btn.active {
+            background: #8b5cf6;
+            color: #000000;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: #1a1a1a;
+            padding: 25px;
+            border-radius: 15px;
+            border: 2px solid #333;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            border-color: #8b5cf6;
+            box-shadow: 0 10px 30px rgba(139, 92, 246, 0.3);
+        }
+
+        .stat-number {
+            font-size: 3em;
+            font-weight: bold;
+            color: #8b5cf6;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            color: #ccc;
+            font-size: 1.1em;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: #1a1a1a;
+            border: 2px solid #333;
+            border-radius: 15px;
+            padding: 25px;
+            transition: all 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: #8b5cf6;
+            box-shadow: 0 10px 30px rgba(139, 92, 246, 0.3);
+        }
+
+        .card h3 {
+            color: #8b5cf6;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        .card p {
+            color: #ccc;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: bold;
+            margin: 5px;
+        }
+
+        .badge-urgente { background: #ef4444; }
+        .badge-alta { background: #f59e0b; }
+        .badge-media { background: #8b5cf6; }
+        .badge-baja { background: #6b7280; }
+        .badge-activo { background: #10b981; }
+        .badge-ocupado { background: #f59e0b; }
+        .badge-inactivo { background: #ef4444; }
+        .badge-en-progreso { background: #3b82f6; }
+        .badge-pendiente { background: #6b7280; }
+        .badge-completada { background: #10b981; }
+        .badge-crítico { background: #dc2626; }
+        .badge-resuelto { background: #10b981; }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #333;
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 15px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #8b5cf6, #6366f1);
+            transition: width 0.3s;
+        }
+
+        .meta-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 15px 0;
+            font-size: 0.9em;
+            color: #999;
+        }
+
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 15px;
+        }
+
+        .skill-tag {
+            background: #333;
+            color: #ccc;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.85em;
+        }
+
+        .user-info {
+            background: #1a1a1a;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            text-align: center;
+            border: 2px solid #333;
+        }
+
+        .logout-btn {
+            background: #ef4444;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 15px;
+            transition: all 0.3s;
+        }
+
+        .logout-btn:hover {
+            background: #dc2626;
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 768px) {
+            .container { padding: 10px; }
+            .header h1 { font-size: 2em; }
+            .nav-tabs { flex-direction: column; }
+            .tab-btn { width: 100%; }
+            .cards-grid { grid-template-columns: 1fr; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="user-info">
+            <h2>👤 Usuario: Admin</h2>
+            <p>📧 admin@tge.co</p>
+            <button class="logout-btn" onclick="alert('Sesión cerrada')">Cerrar Sesión</button>
+        </div>
+
+        <div class="header">
+            <h1>🛡️ TECH GUARDIAN EMPIRE</h1>
+            <p>Dashboard Corporativo - Sistema de Gestión Empresarial</p>
+        </div>
+
+        <div class="nav-tabs">
+            <button class="tab-btn active" onclick="showTab('dashboard')">🏠 Dashboard</button>
+            <button class="tab-btn" onclick="showTab('companeros')">👥 Compañeros</button>
+            <button class="tab-btn" onclick="showTab('tareas')">📋 Tareas</button>
+            <button class="tab-btn" onclick="showTab('proyectos')">🚀 Proyectos</button>
+            <button class="tab-btn" onclick="showTab('ayuda')">🆘 Ayuda</button>
+        </div>
+
+        <!-- Dashboard Tab -->
+        <div id="dashboard" class="tab-content active">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">50</div>
+                    <div class="stat-label">👥 Compañeros</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">12</div>
+                    <div class="stat-label">📋 Tareas Activas</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">12</div>
+                    <div class="stat-label">🚀 Proyectos</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">10</div>
+                    <div class="stat-label">🎫 Tickets Soporte</div>
+                </div>
+            </div>
+            
+            <div style="background: #1a1a1a; padding: 30px; border-radius: 15px; border: 2px solid #333;">
+                <h2 style="color: #8b5cf6; margin-bottom: 20px;">📊 Resumen General</h2>
+                <p style="color: #ccc; line-height: 1.8;">
+                    <strong>✅ Sistema Operativo:</strong> Dashboard corporativo completamente funcional<br>
+                    <strong>📈 Productividad:</strong> 87% de completion rate<br>
+                    <strong>👥 Equipo:</strong> 50 profesionales activos<br>
+                    <strong>🎯 Objetivos:</strong> 12 proyectos estratégicos en ejecución<br>
+                    <strong>📊 Métricas:</strong> Tiempo real de todas las operaciones
+                </p>
+            </div>
+        </div>
+
+        <!-- Compañeros Tab -->
+        <div id="companeros" class="tab-content">
+            <h2 style="color: #8b5cf6; margin-bottom: 30px;">👥 Equipo de 50 Profesionales</h2>
+            <div class="cards-grid">
+                <div class="card">
+                    <h3>👤 Carlos Mendoza</h3>
+                    <p><strong>📧 carlos.mendoza@tge.co</strong><br>🏢 Dirección y Gerencia<br>🎯 Liderazgo, Gestión, Estrategia</p>
+                    <span class="badge badge-activo">Activo</span>
+                    <div class="meta-info">
+                        <span>📋 3 tareas</span>
+                        <span>🚀 2 proyectos</span>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3>👤 Laura Torres</h3>
+                    <p><strong>📧 laura.torres@tge.co</strong><br>🏢 Dirección y Gerencia<br>🎯 Planificación, Análisis, Comunicación</p>
+                    <span class="badge badge-ocupado">Ocupado</span>
+                    <div class="meta-info">
+                        <span>📋 5 tareas</span>
+                        <span>🚀 3 proyectos</span>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3>👤 Andrés Gómez</h3>
+                    <p><strong>📧 andres.gomez@tge.co</strong><br>🏢 Finanzas<br>🎯 Finanzas, Presupuestos, Control</p>
+                    <span class="badge badge-activo">Activo</span>
+                    <div class="meta-info">
+                        <span>📋 7 tareas</span>
+                        <span>🚀 4 proyectos</span>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3>👤 Sofía Ruiz</h3>
+                    <p><strong>📧 sofia.ruiz@tge.co</strong><br>🏢 Recursos Humanos<br>🎯 RRHH, Talento, Cultura</p>
+                    <span class="badge badge-inactivo">Inactivo</span>
+                    <div class="meta-info">
+                        <span>📋 2 tareas</span>
+                        <span>🚀 1 proyecto</span>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3>👤 Valeria Moreno</h3>
+                    <p><strong>📧 valeria.moreno@tge.co</strong><br>🏢 Producto<br>🎯 Product Management, UX Research, Agile</p>
+                    <span class="badge badge-ocupado">Ocupado</span>
+                    <div class="meta-info">
+                        <span>📋 6 tareas</span>
+                        <span>🚀 3 proyectos</span>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3>👤 Sebastián Ramírez</h3>
+                    <p><strong>📧 sebastian.ramirez@tge.co</strong><br>🏢 Producto<br>🎯 Market Research, Data Analysis, Roadmapping</p>
+                    <span class="badge badge-activo">Activo</span>
+                    <div class="meta-info">
+                        <span>📋 4 tareas</span>
+                        <span>🚀 2 proyectos</span>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3>👤 Mariana Castro</h3>
+                    <p><strong>📧 mariana.castro@tge.co</strong><br>🏢 Diseño<br>🎯 UI Design, Figma, Design Systems</p>
+                    <span class="badge badge-ocupado">Ocupado</span>
+                    <div class="meta-info">
+                        <span>📋 8 tareas</span>
+                        <span>🚀 4 proyectos</span>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3>👤 Gabriela Álvarez</h3>
+                    <p><strong>📧 gabriela.alvarez@tge.co</strong><br>🏢 Ingeniería Backend<br>🎯 Node.js, MongoDB, Microservices</p>
+                    <span class="badge badge-activo">Activo</span>
+                    <div class="meta-info">
+                        <span>📋 6 tareas</span>
+                        <span>🚀 3 proyectos</span>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3>👤 Isabella Cortes</h3>
+                    <p><strong>📧 isabella.cortes@tge.co</strong><br>🏢 Ingeniería Frontend<br>🎯 React, TypeScript, Redux</p>
+                    <span class="badge badge-ocupado">Ocupado</span>
+                    <div class="meta-info">
+                        <span>📋 7 tareas</span>
+                        <span>🚀 3 proyectos</span>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3>👤 Emmanuel Delgado</h3>
+                    <p><strong>📧 emmanuel.delgado@tge.co</strong><br>🏢 Ingeniería Frontend<br>🎯 Vue.js, JavaScript, CSS</p>
+                    <span class="badge badge-activo">Activo</span>
+                    <div class="meta-info">
+                        <span>📋 5 tareas</span>
+                        <span>🚀 2 proyectos</span>
+                    </div>
+                </div>
+            </div>
+            <p style="text-align: center; color: #8b5cf6; margin-top: 30px; font-size: 1.2em;">
+                <strong>📊 Mostrando 10 de 50 compañeros totales</strong>
+            </p>
+        </div>
+
+        <!-- Tareas Tab -->
+        <div id="tareas" class="tab-content">
+            <h2 style="color: #8b5cf6; margin-bottom: 30px;">📋 12 Tareas Corporativas Activas</h2>
+            <div class="cards-grid">
+                <div class="card">
+                    <h3>📊 Actualizar reportes financieros Q2</h3>
+                    <p>Preparar y presentar reportes financieros del segundo trimestre. Incluir análisis de ingresos, egresos y proyecciones.</p>
+                    <span class="badge badge-urgente">Urgente</span>
+                    <span class="badge badge-en-progreso">En Progreso</span>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 75%"></div>
+                    </div>
+                    <div class="meta-info">
+                        <span>📅 15 May 2024</span>
+                        <span>👤 Carlos Mendoza</span>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3>🔒 Revisar incidencias de seguridad</h3>
+                    <p>Analizar y resolver incidencias críticas de seguridad detectadas en el sistema. Aplicar parches necesarios.</p>
+                    <span class="badge badge-urgente">Urgente</span>
+                    <span class="badge badge-pendiente">Pendiente</span>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 30%"></div>
+                    </div>
+                    <div class="meta-info">
+                        <span>📅 12 May 2024</span>
+                        <span>👤 Valentina Herrera</span>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3>🤝 Reunión con equipo de desarrollo</h3>
+                    <p>Reunión semanal de seguimiento de proyectos. Revisar avances, bloqueos y próximos entregables.</p>
+                    <span class="badge badge-alta">Alta</span>
+                    <span class="badge badge-completada">Completada</span>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 100%"></div>
+                    </div>
+                    <div class="meta-info">
+                        <span>📅 10 May 2024</span>
+                        <span>👤 Laura Torres</span>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3>🗄️ Actualizar base de datos principal</h3>
+                    <p>Realizar mantenimiento y actualización de la base de datos principal. Optimizar índices y limpiar registros obsoletos.</p>
+                    <span class="badge badge-alta">Alta</span>
+                    <span class="badge badge-en-progreso">En Progreso</span>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 60%"></div>
+                    </div>
+                    <div class="meta-info">
+                        <span>📅 18 May 2024</span>
+                        <span>👤 Gabriela Álvarez</span>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3>🤖 Implementar sistema de IA corporativa</h3>
+                    <p>Desarrollar módulo de inteligencia artificial para análisis predictivo y automatización de procesos.</p>
+                    <span class="badge badge-media">Media</span>
+                    <span class="badge badge-pendiente">Pendiente</span>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 15%"></div>
+                    </div>
+                    <div class="meta-info">
+                        <span>📅 25 May 2024</span>
+                        <span>👤 Andrés Gómez</span>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3>⚖️ Auditoría de cumplimiento GDPR</h3>
+                    <p>Realizar auditoría completa de cumplimiento de regulaciones GDPR. Documentar hallazgos y plan de acción.</p>
+                    <span class="badge badge-alta">Alta</span>
+                    <span class="badge badge-pendiente">Pendiente</span>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 20%"></div>
+                    </div>
+                    <div class="meta-info">
+                        <span>📅 20 May 2024</span>
+                        <span>👤 Daniela Fernández</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Proyectos Tab -->
+        <div id="proyectos" class="tab-content">
+            <h2 style="color: #8b5cf6; margin-bottom: 30px;">🚀 12 Proyectos Estratégicos</h2>
+            <div class="cards-grid">
+                <div class="card">
+                    <h3>🤖 Sistema de IA Corporativa</h3>
+                    <p>Implementación de plataforma de inteligencia artificial para análisis predictivo, automatización de procesos y toma de decisiones basada en datos.</p>
+                    <span class="badge badge-en-progreso">En Progreso</span>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 65%"></div>
+                    </div>
+                    <div class="meta-info">
+                        <span>💰 $250,000</span>
+                        <span>👥 12 miembros</span>
+                        <span>📅 25 días</span>
+                    </div>
+                    <p><strong>👤 Responsable:</strong> Carlos Mendoza</p>
+                </div>
+                <div class="card">
+                    <h3>🔒 Plataforma de Seguridad TGE</h3>
+                    <p>Desarrollo de sistema integral de ciberseguridad con monitoreo en tiempo real, detección de amenazas y respuesta automática.</p>
+                    <span class="badge badge-en-progreso">En Progreso</span>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 40%"></div>
+                    </div>
+                    <div class="meta-info">
+                        <span>💰 $180,000</span>
+                        <span>👥 8 miembros</span>
+                        <span>📅 35 días</span>
+                    </div>
+                    <p><strong>👤 Responsable:</strong> Valentina Herrera</p>
+                </div>
+                <div class="card">
+                    <h3>📊 Dashboard Analytics Avanzado</h3>
+                    <p>Creación de dashboard interactivo con visualización de datos en tiempo real, KPIs personalizables y reportes automáticos.</p>
+                    <span class="badge badge-activo">Activo</span>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 85%"></div>
+                    </div>
+                    <div class="meta-info">
+                        <span>💰 $95,000</span>
+                        <span>👥 6 miembros</span>
+                        <span>📅 10 días</span>
+                    </div>
+                    <p><strong>👤 Responsable:</strong> Sebastián Ramírez</p>
+                </div>
+                <div class="card">
+                    <h3>☁️ Modernización de Infraestructura Cloud</h3>
+                    <p>Migración completa de sistemas on-premise a AWS con arquitectura serverless y microservicios.</p>
+                    <span class="badge badge-activo">Activo</span>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 70%"></div>
+                    </div>
+                    <div class="meta-info">
+                        <span>💰 $450,000</span>
+                        <span>👥 7 miembros</span>
+                        <span>📅 20 días</span>
+                    </div>
+                    <p><strong>👤 Responsable:</strong> Emmanuel Delgado</p>
+                </div>
+                <div class="card">
+                    <h3>🌐 Portal de Clientes Corporativo</h3>
+                    <p>Desarrollo de portal web para clientes con acceso a servicios, facturación electrónica y soporte integrado.</p>
+                    <span class="badge badge-en-progreso">En Progreso</span>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 45%"></div>
+                    </div>
+                    <div class="meta-info">
+                        <span>💰 $150,000</span>
+                        <span>👥 5 miembros</span>
+                        <span>📅 30 días</span>
+                    </div>
+                    <p><strong>👤 Responsable:</strong> Mariana Castro</p>
+                </div>
+                <div class="card">
+                    <h3>📚 Sistema de Gestión Documental</h3>
+                    <p>Implementación de DMS para gestión centralizada de documentos con control de versiones y flujos de aprobación.</p>
+                    <span class="badge badge-activo">Activo</span>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 80%"></div>
+                    </div>
+                    <div class="meta-info">
+                        <span>💰 $85,000</span>
+                        <span>👥 4 miembros</span>
+                        <span>📅 15 días</span>
+                    </div>
+                    <p><strong>👤 Responsable:</strong> Gabriela Álvarez</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ayuda Tab -->
+        <div id="ayuda" class="tab-content">
+            <h2 style="color: #8b5cf6; margin-bottom: 30px;">🆘 10 Tickets de Soporte Activos</h2>
+            <div class="cards-grid">
+                <div class="card">
+                    <h3>🔥 Ticket #001 - Caída de Servidor Principal</h3>
+                    <p>El servidor web principal está caído desde hace 30 minutos. Afectando a todos los usuarios del portal corporativo.</p>
+                    <span class="badge badge-crítico">Crítico</span>
+                    <span class="badge badge-en-progreso">En Progreso</span>
+                    <div class="meta-info">
+                        <span>🏷️ INF-2024-001</span>
+                        <span>🏢 Infraestructura</span>
+                    </div>
+                    <p><strong>👤 Asignado a:</strong> Emmanuel Delgado</p>
+                </div>
+                <div class="card">
+                    <h3>🔐 Ticket #002 - Problema con Login OAuth</h3>
+                    <p>Los usuarios no pueden iniciar sesión mediante el sistema OAuth de Google. Error en el token de autenticación.</p>
+                    <span class="badge badge-alta">Alto</span>
+                    <span class="badge badge-pendiente">Pendiente</span>
+                    <div class="meta-info">
+                        <span>🏷️ AUTH-2024-002</span>
+                        <span>🏢 Autenticación</span>
+                    </div>
+                    <p><strong>👤 Asignado a:</strong> Gabriela Álvarez</p>
+                </div>
+                <div class="card">
+                    <h3>📈 Ticket #003 - Lentitud en Dashboard Analytics</h3>
+                    <p>El dashboard de analytics está tardando más de 30 segundos en cargar. Necesito optimización de consultas y caché.</p>
+                    <span class="badge badge-media">Medio</span>
+                    <span class="badge badge-resuelto">Resuelto</span>
+                    <div class="meta-info">
+                        <span>🏷️ PERF-2024-003</span>
+                        <span>🏢 Rendimiento</span>
+                    </div>
+                    <p><strong>👤 Asignado a:</strong> Sebastián Ramírez</p>
+                </div>
+                <div class="card">
+                    <h3>📄 Ticket #004 - Error en Exportación de Reportes</h3>
+                    <p>La función de exportación de reportes a PDF está generando archivos corruptos. Los usuarios no pueden descargar los reportes financieros.</p>
+                    <span class="badge badge-alta">Alto</span>
+                    <span class="badge badge-en-progreso">En Progreso</span>
+                    <div class="meta-info">
+                        <span>🏷️ REP-2024-004</span>
+                        <span>🏢 Reportes</span>
+                    </div>
+                    <p><strong>👤 Asignado a:</strong> Isabella Cortes</p>
+                </div>
+                <div class="card">
+                    <h3>🔄 Ticket #005 - Sincronización de Calendario</h3>
+                    <p>El calendario corporativo no está sincronizando con Outlook. Los eventos no se actualizan automáticamente.</p>
+                    <span class="badge badge-media">Medio</span>
+                    <span class="badge badge-pendiente">Pendiente</span>
+                    <div class="meta-info">
+                        <span>🏷️ INT-2024-005</span>
+                        <span>🏢 Integración</span>
+                    </div>
+                    <p><strong>👤 Asignado a:</strong> Samuel Gutierrez</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showTab(tabName) {
+            // Hide all tabs
+            const tabs = document.querySelectorAll('.tab-content');
+            tabs.forEach(tab => tab.classList.remove('active'));
+            
+            // Remove active class from all buttons
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            
+            // Show selected tab
+            document.getElementById(tabName).classList.add('active');
+            
+            // Add active class to clicked button
+            event.target.classList.add('active');
+        }
+
+        // Auto-refresh stats every 30 seconds
+        setInterval(() => {
+            console.log('📊 Dashboard actualizado');
+        }, 30000);
+    </script>
+</body>
+</html>

@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TECH GUARDIAN EMPIRE - Dashboard Corporativo</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%);
+            color: #ffffff;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .welcome-section {
+            background: linear-gradient(135deg, #8b5cf6, #6366f1);
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(139, 92, 246, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .welcome-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 50%;
+            height: 200%;
+            background: rgba(255, 255, 255, 0.05);
+            transform: rotate(45deg);
+        }
+
+        .welcome-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .welcome-section h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .user-greeting {
+            font-size: 1.3em;
+            margin-bottom: 15px;
+            opacity: 0.9;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .user-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .user-details {
+            flex: 1;
+        }
+
+        .user-name {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        .user-role {
+            opacity: 0.8;
+            font-size: 0.9em;
+        }
+
+        .nav-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+            gap: 10px;
+            flex-wrap: wrap;
+            background: rgba(26, 26, 26, 0.8);
+            padding: 15px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        .tab-btn {
+            padding: 15px 30px;
+            background: rgba(26, 26, 26, 0.9);
+            color: #ffffff;
+            border: 2px solid #8b5cf6;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tab-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, #8b5cf6, #6366f1);
+            transition: left 0.3s;
+            z-index: -1;
+        }
+
+        .tab-btn:hover::before {
+            left: 0;
+        }
+
+        .tab-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(139, 92, 246, 0.4);
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(90deg, #8b5cf6, #6366f1);
+            color: #000000;
+            font-weight: bold;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: rgba(26, 26, 26, 0.9);
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #8b5cf6, #6366f1);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            border-color: #8b5cf6;
+            box-shadow: 0 15px 40px rgba(139, 92, 246, 0.3);
+        }
+
+        .stat-icon {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #8b5cf6, #6366f1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-number {
+            font-size: 3em;
+            font-weight: bold;
+            color: #8b5cf6;
+            margin-bottom: 10px;
+            text-shadow: 0 0 20px rgba(139, 92, 246, 0.5);
+        }
+
+        .stat-label {
+            color: #ccc;
+            font-size: 1.1em;
+            font-weight: 500;
+        }
+
+        .stat-change {
+            margin-top: 10px;
+            font-size: 0.9em;
+            padding: 5px 10px;
+            border-radius: 20px;
+            background: rgba(16, 185, 129, 0.2);
+            color: #10b981;
+        }
+
+        .stat-change.negative {
+            background: rgba(239, 68, 68, 0.2);
+            color: #ef4444;
+        }
+
+        .main-content-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .chart-container {
+            background: rgba(26, 26, 26, 0.9);
+            padding: 25px;
+            border-radius: 15px;
+            border: 2px solid rgba(139, 92, 246, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .chart-title {
+            font-size: 1.3em;
+            color: #8b5cf6;
+            font-weight: bold;
+        }
+
+        .chart-period {
+            display: flex;
+            gap: 10px;
+        }
+
+        .period-btn {
+            padding: 5px 15px;
+            background: rgba(139, 92, 246, 0.2);
+            border: 1px solid #8b5cf6;
+            border-radius: 20px;
+            color: #8b5cf6;
+            cursor: pointer;
+            font-size: 0.85em;
+            transition: all 0.3s;
+        }
+
+        .period-btn:hover, .period-btn.active {
+            background: #8b5cf6;
+            color: #000;
+        }
+
+        .calendar-container {
+            background: rgba(26, 26, 26, 0.9);
+            padding: 25px;
+            border-radius: 15px;
+            border: 2px solid rgba(139, 92, 246, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .calendar-title {
+            font-size: 1.3em;
+            color: #8b5cf6;
+            font-weight: bold;
+        }
+
+        .calendar-nav {
+            display: flex;
+            gap: 10px;
+        }
+
+        .calendar-nav button {
+            background: rgba(139, 92, 246, 0.2);
+            border: 1px solid #8b5cf6;
+            color: #8b5cf6;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .calendar-nav button:hover {
+            background: #8b5cf6;
+            color: #000;
+        }
+
+        .meeting-list {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .meeting-item {
+            background: rgba(139, 92, 246, 0.1);
+            border-left: 3px solid #8b5cf6;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        .meeting-item:hover {
+            background: rgba(139, 92, 246, 0.2);
+            transform: translateX(5px);
+        }
+
+        .meeting-time {
+            color: #8b5cf6;
+            font-weight: bold;
+            font-size: 0.9em;
+        }
+
+        .meeting-title {
+            margin: 5px 0;
+            font-weight: 500;
+        }
+
+        .meeting-participants {
+            font-size: 0.85em;
+            color: #999;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: rgba(26, 26, 26, 0.9);
+            border: 2px solid rgba(139, 92, 246, 0.3);
+            border-radius: 15px;
+            padding: 25px;
+            transition: all 0.3s;
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #8b5cf6, #6366f1);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: #8b5cf6;
+            box-shadow: 0 15px 40px rgba(139, 92, 246, 0.3);
+        }
+
+        .card h3 {
+            color: #8b5cf6;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        .card p {
+            color: #ccc;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: bold;
+            margin: 5px;
+            text-transform: uppercase;
+        }
+
+        .badge-urgente { background: linear-gradient(135deg, #ef4444, #dc2626); color: white; }
+        .badge-alta { background: linear-gradient(135deg, #f59e0b, #d97706); color: white; }
+        .badge-media { background: linear-gradient(135deg, #8b5cf6, #6366f1); color: white; }
+        .badge-baja { background: linear-gradient(135deg, #6b7280, #4b5563); color: white; }
+        .badge-activo { background: linear-gradient(135deg, #10b981, #059669); color: white; }
+        .badge-ocupado { background: linear-gradient(135deg, #f59e0b, #d97706); color: white; }
+        .badge-inactivo { background: linear-gradient(135deg, #ef4444, #dc2626); color: white; }
+        .badge-en-progreso { background: linear-gradient(135deg, #3b82f6, #2563eb); color: white; }
+        .badge-pendiente { background: linear-gradient(135deg, #6b7280, #4b5563); color: white; }
+        .badge-completada { background: linear-gradient(135deg, #10b981, #059669); color: white; }
+        .badge-crítico { background: linear-gradient(135deg, #dc2626, #b91c1c); color: white; }
+        .badge-resuelto { background: linear-gradient(135deg, #10b981, #059669); color: white; }
+
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+            overflow: hidden;
+            margin: 15px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #8b5cf6, #6366f1);
+            border-radius: 5px;
+            transition: width 0.3s ease;
+            position: relative;
+        }
+
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .meta-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 15px 0;
+            font-size: 0.9em;
+            color: #999;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 15px;
+        }
+
+        .skill-tag {
+            background: rgba(139, 92, 246, 0.2);
+            color: #8b5cf6;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.85em;
+            border: 1px solid rgba(139, 92, 246, 0.3);
+        }
+
+        .quick-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .action-btn {
+            background: linear-gradient(135deg, #8b5cf6, #6366f1);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(139, 92, 246, 0.4);
+        }
+
+        .logout-btn {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            margin-top: 15px;
+            transition: all 0.3s;
+        }
+
+        .logout-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(239, 68, 68, 0.4);
+        }
+
+        .activity-feed {
+            background: rgba(26, 26, 26, 0.9);
+            padding: 25px;
+            border-radius: 15px;
+            border: 2px solid rgba(139, 92, 246, 0.3);
+            backdrop-filter: blur(10px);
+            margin-top: 30px;
+        }
+
+        .activity-header {
+            font-size: 1.3em;
+            color: #8b5cf6;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .activity-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            margin-bottom: 15px;
+            background: rgba(139, 92, 246, 0.05);
+            border-radius: 10px;
+            transition: all 0.3s;
+        }
+
+        .activity-item:hover {
+            background: rgba(139, 92, 246, 0.1);
+            transform: translateX(5px);
+        }
+
+        .activity-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #8b5cf6, #6366f1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .activity-content {
+            flex: 1;
+        }
+
+        .activity-title {
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+
+        .activity-time {
+            font-size: 0.85em;
+            color: #999;
+        }
+
+        @media (max-width: 768px) {
+            .container { padding: 10px; }
+            .welcome-section h1 { font-size: 2em; }
+            .nav-tabs { flex-direction: column; }
+            .tab-btn { width: 100%; }
+            .cards-grid { grid-template-columns: 1fr; }
+            .main-content-grid { grid-template-columns: 1fr; }
+            .dashboard-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Sección de Bienvenida -->
+        <div class="welcome-section">
+            <div class="welcome-content">
+                <h1>🛡️ TECH GUARDIAN EMPIRE</h1>
+                <div class="user-greeting">¡Bienvenido de nuevo, <span id="userName">Admin</span>!</div>
+                <p>Sistema de Gestión Corporativa - Dashboard en Tiempo Real</p>
+                <div class="user-info">
+                    <img src="https://picsum.photos/seed/admin/50/50" alt="Usuario" class="user-avatar">
+                    <div class="user-details">
+                        <div class="user-name">Admin User</div>
+                        <div class="user-role">Administrador del Sistema</div>
+                    </div>
+                    <button class="logout-btn" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i> Cerrar Sesión
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navegación por Tabs -->
+        <div class="nav-tabs">
+            <button class="tab-btn active" onclick="showTab('dashboard')">
+                <i class="fas fa-home"></i> Dashboard
+            </button>
+            <button class="tab-btn" onclick="showTab('companeros')">
+                <i class="fas fa-users"></i> Compañeros
+            </button>
+            <button class="tab-btn" onclick="showTab('tareas')">
+                <i class="fas fa-tasks"></i> Tareas
+            </button>
+            <button class="tab-btn" onclick="showTab('proyectos')">
+                <i class="fas fa-project-diagram"></i> Proyectos
+            </button>
+            <button class="tab-btn" onclick="showTab('ayuda')">
+                <i class="fas fa-life-ring"></i> Ayuda
+            </button>
+        </div>
+
+        <!-- Dashboard Tab -->
+        <div id="dashboard" class="tab-content active">
+            <!-- Estadísticas Principales -->
+            <div class="dashboard-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-number">50</div>
+                    <div class="stat-label">👥 Compañeros Activos</div>
+                    <div class="stat-change">+5% este mes</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-tasks"></i>
+                    </div>
+                    <div class="stat-number">12</div>
+                    <div class="stat-label">📋 Tareas Activas</div>
+                    <div class="stat-change">+8% esta semana</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-project-diagram"></i>
+                    </div>
+                    <div class="stat-number">12</div>
+                    <div class="stat-label">🚀 Proyectos</div>
+                    <div class="stat-change">+2 nuevos</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-life-ring"></i>
+                    </div>
+                    <div class="stat-number">10</div>
+                    <div class="stat-label">🎫 Tickets Soporte</div>
+                    <div class="stat-change negative">-15% resolución</div>
+                </div>
+            </div>
+
+            <!-- Gráficas y Calendario -->
+            <div class="main-content-grid">
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <div class="chart-title">📊 Rendimiento del Equipo</div>
+                        <div class="chart-period">
+                            <button class="period-btn active">Semana</button>
+                            <button class="period-btn">Mes</button>
+                            <button class="period-btn">Año</button>
+                        </div>
+                    </div>
+                    <canvas id="performanceChart" width="400" height="200"></canvas>
+                </div>
+
+                <div class="calendar-container">
+                    <div class="calendar-header">
+                        <div class="calendar-title">📅 Reuniones Hoy</div>
+                        <div class="calendar-nav">
+                            <button onclick="previousDay()"><i class="fas fa-chevron-left"></i></button>
+                            <button onclick="nextDay()"><i class="fas fa-chevron-right"></i></button>
+                        </div>
+                    </div>
+                    <div class="meeting-list" id="meetingList">
+                        <!-- Reuniones se cargarán aquí -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Actividad Reciente -->
+            <div class="activity-feed">
+                <div class="activity-header">🔥 Actividad Reciente</div>
+                <div id="activityList">
+                    <!-- Actividad se cargará aquí -->
+                </div>
+            </div>
+
+            <!-- Acciones Rápidas -->
+            <div class="quick-actions">
+                <button class="action-btn" onclick="showTab('tareas')">
+                    <i class="fas fa-plus"></i> Nueva Tarea
+                </button>
+                <button class="action-btn" onclick="showTab('proyectos')">
+                    <i class="fas fa-plus"></i> Nuevo Proyecto
+                </button>
+                <button class="action-btn" onclick="showTab('ayuda')">
+                    <i class="fas fa-plus"></i> Solicitar Ayuda
+                </button>
+                <button class="action-btn" onclick="generateReport()">
+                    <i class="fas fa-download"></i> Generar Reporte
+                </button>
+            </div>
+        </div>
+
+        <!-- Compañeros Tab -->
+        <div id="companeros" class="tab-content">
+            <h2 style="color: #8b5cf6; margin-bottom: 30px;">👥 Equipo de 50 Profesionales Corporativos</h2>
+            <div class="cards-grid" id="companerosGrid">
+                <!-- Compañeros se cargarán aquí -->
+            </div>
+        </div>
+
+        <!-- Tareas Tab -->
+        <div id="tareas" class="tab-content">
+            <h2 style="color: #8b5cf6; margin-bottom: 30px;">📋 12 Tareas Corporativas Activas</h2>
+            <div class="cards-grid" id="tasksContainer">
+                <!-- Tareas se cargarán aquí -->
+            </div>
+        </div>
+
+        <!-- Proyectos Tab -->
+        <div id="proyectos" class="tab-content">
+            <h2 style="color: #8b5cf6; margin-bottom: 30px;">🚀 12 Proyectos Estratégicos Corporativos</h2>
+            <div class="cards-grid" id="projectsContainer">
+                <!-- Proyectos se cargarán aquí -->
+            </div>
+        </div>
+
+        <!-- Ayuda Tab -->
+        <div id="ayuda" class="tab-content">
+            <h2 style="color: #8b5cf6; margin-bottom: 30px;">🆘 10 Tickets de Soporte Activos</h2>
+            <div class="cards-grid" id="helpContainer">
+                <!-- Ayudas se cargarán aquí -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // DATOS CORPORATIVOS EXPANDIDOS
+        const compañeros = [
+            { id: 1, nombre: "Carlos Mendoza", email: "carlos.mendoza@tge.co", area: "Dirección y Gerencia", avatar: "https://picsum.photos/seed/carlos/40/40", estado: "activo", tareasActivas: 3, proyectos: 2, habilidades: ["Liderazgo", "Gestión", "Estrategia"] },
+            { id: 2, nombre: "Laura Torres", email: "laura.torres@tge.co", area: "Dirección y Gerencia", avatar: "https://picsum.photos/seed/laura/40/40", estado: "ocupado", tareasActivas: 5, proyectos: 3, habilidades: ["Planificación", "Análisis", "Comunicación"] },
+            { id: 3, nombre: "Andrés Gómez", email: "andres.gomez@tge.co", area: "Finanzas", avatar: "https://picsum.photos/seed/andres/40/40", estado: "activo", tareasActivas: 7, proyectos: 4, habilidades: ["Finanzas", "Presupuestos", "Control"] },
+            { id: 4, nombre: "Sofía Ruiz", email: "sofia.ruiz@tge.co", area: "Recursos Humanos", avatar: "https://picsum.photos/seed/sofia/40/40", estado: "inactivo", tareasActivas: 2, proyectos: 1, habilidades: ["RRHH", "Talento", "Cultura"] },
+            { id: 5, nombre: "Valeria Moreno", email: "valeria.moreno@tge.co", area: "Producto", avatar: "https://picsum.photos/seed/valeria/40/40", estado: "ocupado", tareasActivas: 6, proyectos: 3, habilidades: ["Product Management", "UX Research", "Agile"] },
+            { id: 6, nombre: "Sebastián Ramírez", email: "sebastian.ramirez@tge.co", area: "Producto", avatar: "https://picsum.photos/seed/sebastian/40/40", estado: "activo", tareasActivas: 4, proyectos: 2, habilidades: ["Market Research", "Data Analysis", "Roadmapping"] },
+            { id: 7, nombre: "Mariana Castro", email: "mariana.castro@tge.co", area: "Diseño", avatar: "https://picsum.photos/seed/mariana/40/40", estado: "ocupado", tareasActivas: 8, proyectos: 4, habilidades: ["UI Design", "Figma", "Design Systems"] },
+            { id: 8, nombre: "Gabriela Álvarez", email: "gabriela.alvarez@tge.co", area: "Ingeniería Backend", avatar: "https://picsum.photos/seed/gabriela/40/40", estado: "activo", tareasActivas: 6, proyectos: 3, habilidades: ["Node.js", "MongoDB", "Microservices"] },
+            { id: 9, nombre: "Isabella Cortes", email: "isabella.cortes@tge.co", area: "Ingeniería Frontend", avatar: "https://picsum.photos/seed/isabella/40/40", estado: "ocupado", tareasActivas: 7, proyectos: 3, habilidades: ["React", "TypeScript", "Redux"] },
+            { id: 10, nombre: "Emmanuel Delgado", email: "emmanuel.delgado@tge.co", area: "Ingeniería Frontend", avatar: "https://picsum.photos/seed/emmanuel/40/40", estado: "activo", tareasActivas: 5, proyectos: 2, habilidades: ["Vue.js", "JavaScript", "CSS"] }
+        ];
+
+        const tareas = [
+            { id: 1, titulo: "Actualizar reportes financieros Q2", descripcion: "Preparar y presentar reportes financieros del segundo trimestre. Incluir análisis de ingresos, egresos y proyecciones.", prioridad: "urgente", estado: "en-progreso", progreso: 75, fechaLimite: "2024-05-15T17:00", asignadoA: "Carlos Mendoza", categoria: "Finanzas" },
+            { id: 2, titulo: "Revisar incidencias de seguridad", descripcion: "Analizar y resolver incidencias críticas de seguridad detectadas en el sistema. Aplicar parches necesarios.", prioridad: "urgente", estado: "pendiente", progreso: 30, fechaLimite: "2024-05-12T10:00", asignadoA: "Valentina Herrera", categoria: "Seguridad" },
+            { id: 3, titulo: "Reunión con equipo de desarrollo", descripcion: "Reunión semanal de seguimiento de proyectos. Revisar avances, bloqueos y próximos entregables.", prioridad: "alta", estado: "completada", progreso: 100, fechaLimite: "2024-05-10T14:00", asignadoA: "Laura Torres", categoria: "Gestión" },
+            { id: 4, titulo: "Actualizar base de datos principal", descripcion: "Realizar mantenimiento y actualización de la base de datos principal. Optimizar índices y limpiar registros obsoletos.", prioridad: "alta", estado: "en-progreso", progreso: 60, fechaLimite: "2024-05-18T23:59", asignadoA: "Gabriela Álvarez", categoria: "Base de Datos" },
+            { id: 5, titulo: "Implementar sistema de IA corporativa", descripcion: "Desarrollar módulo de inteligencia artificial para análisis predictivo y automatización de procesos.", prioridad: "media", estado: "pendiente", progreso: 15, fechaLimite: "2024-05-25T17:00", asignadoA: "Andrés Gómez", categoria: "Innovación" },
+            { id: 6, titulo: "Auditoría de cumplimiento GDPR", descripcion: "Realizar auditoría completa de cumplimiento de regulaciones GDPR. Documentar hallazgos y plan de acción.", prioridad: "alta", estado: "pendiente", progreso: 20, fechaLimite: "2024-05-20T12:00", asignadoA: "Daniela Fernández", categoria: "Legal" }
+        ];
+
+        const proyectos = [
+            { id: 1, nombre: "Sistema de IA Corporativa", descripcion: "Implementación de plataforma de inteligencia artificial para análisis predictivo, automatización de procesos y toma de decisiones basada en datos.", categoria: "Innovación", estado: "en-progreso", progreso: 65, miembros: 12, diasRestantes: 25, presupuesto: "$250,000", responsable: "Carlos Mendoza" },
+            { id: 2, nombre: "Plataforma de Seguridad TGE", descripcion: "Desarrollo de sistema integral de ciberseguridad con monitoreo en tiempo real, detección de amenazas y respuesta automática.", categoria: "Seguridad", estado: "en-progreso", progreso: 40, miembros: 8, diasRestantes: 35, presupuesto: "$180,000", responsable: "Valentina Herrera" },
+            { id: 3, nombre: "Dashboard Analytics Avanzado", descripcion: "Creación de dashboard interactivo con visualización de datos en tiempo real, KPIs personalizables y reportes automáticos.", categoria: "Analytics", estado: "activo", progreso: 85, miembros: 6, diasRestantes: 10, presupuesto: "$95,000", responsable: "Sebastián Ramírez" },
+            { id: 4, nombre: "Sistema de Control Empresarial", descripcion: "Plataforma integrada para gestión de procesos, control de calidad y seguimiento de métricas corporativas.", categoria: "Gestión", estado: "en-progreso", progreso: 55, miembros: 10, diasRestantes: 45, presupuesto: "$320,000", responsable: "Laura Torres" },
+            { id: 5, nombre: "Modernización de Infraestructura Cloud", descripcion: "Migración completa de sistemas on-premise a AWS con arquitectura serverless y microservicios.", categoria: "Infraestructura", estado: "activo", progreso: 70, miembros: 7, diasRestantes: 20, presupuesto: "$450,000", responsable: "Emmanuel Delgado" },
+            { id: 6, nombre: "Portal de Clientes Corporativo", descripcion: "Desarrollo de portal web para clientes con acceso a servicios, facturación electrónica y soporte integrado.", categoria: "Clientes", estado: "en-progreso", progreso: 45, miembros: 5, diasRestantes: 30, presupuesto: "$150,000", responsable: "Mariana Castro" }
+        ];
+
+        const solicitudesAyuda = [
+            { id: 1, titulo: "Ticket #001 - Caída de Servidor Principal", descripcion: "El servidor web principal está caído desde hace 30 minutos. Afectando a todos los usuarios del portal corporativo.", prioridad: "crítico", estado: "en-progreso", categoria: "Infraestructura", ticketId: "INF-2024-001", asignadoA: "Emmanuel Delgado" },
+            { id: 2, titulo: "Ticket #002 - Problema con Login OAuth", descripcion: "Los usuarios no pueden iniciar sesión mediante el sistema OAuth de Google. Error en el token de autenticación.", prioridad: "alto", estado: "pendiente", categoria: "Autenticación", ticketId: "AUTH-2024-002", asignadoA: "Gabriela Álvarez" },
+            { id: 3, titulo: "Ticket #003 - Lentitud en Dashboard Analytics", descripcion: "El dashboard de analytics está tardando más de 30 segundos en cargar. Necesito optimización de consultas y caché.", prioridad: "medio", estado: "resuelto", categoria: "Rendimiento", ticketId: "PERF-2024-003", asignadoA: "Sebastián Ramírez" },
+            { id: 4, titulo: "Ticket #004 - Error en Exportación de Reportes", descripcion: "La función de exportación de reportes a PDF está generando archivos corruptos. Los usuarios no pueden descargar los reportes financieros.", prioridad: "alto", estado: "en-progreso", categoria: "Reportes", ticketId: "REP-2024-004", asignadoA: "Isabella Cortes" },
+            { id: 5, titulo: "Ticket #005 - Sincronización de Calendario", descripcion: "El calendario corporativo no está sincronizando con Outlook. Los eventos no se actualizan automáticamente.", prioridad: "medio", estado: "pendiente", categoria: "Integración", ticketId: "INT-2024-005", asignadoA: "Samuel Gutierrez" }
+        ];
+
+        // Reuniones del día
+        const reunionesHoy = [
+            { tiempo: "09:00 AM", titulo: "Reunión de Liderazgo", participantes: "Carlos Mendoza, Laura Torres, Andrés Gómez" },
+            { tiempo: "11:00 AM", titulo: "Sprint Planning - Equipo Frontend", participantes: "Isabella Cortes, Emmanuel Delgado, Mariana Castro" },
+            { tiempo: "02:00 PM", titulo: "Revisión de Seguridad", participantes: "Valentina Herrera, Gabriela Álvarez" },
+            { tiempo: "04:00 PM", titulo: "Presentación de Proyectos", participantes: "Sebastián Ramírez, Todos los líderes" }
+        ];
+
+        // Actividad reciente
+        const actividadReciente = [
+            { icon: "fa-tasks", title: "Carlos Mendoza completó 'Actualizar reportes Q2'", time: "Hace 5 minutos" },
+            { icon: "fa-project-diagram", title: "Nuevo proyecto 'Portal Clientes' iniciado", time: "Hace 15 minutos" },
+            { icon: "fa-users", title: "Valeria Moreno se unió al equipo de Producto", time: "Hace 30 minutos" },
+            { icon: "fa-life-ring", title: "Ticket #003 resuelto por Sebastián Ramírez", time: "Hace 1 hora" },
+            { icon: "fa-chart-line", title: "Reporte de rendimiento mensual disponible", time: "Hace 2 horas" }
+        ];
+
+        // FUNCIONES PRINCIPALES
+        function showTab(tabName) {
+            // Hide all tabs
+            const tabs = document.querySelectorAll('.tab-content');
+            tabs.forEach(tab => tab.classList.remove('active'));
+            
+            // Remove active class from all buttons
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            
+            // Show selected tab
+            document.getElementById(tabName).classList.add('active');
+            
+            // Add active class to clicked button
+            event.target.classList.add('active');
+            
+            // Load data for specific tabs
+            if (tabName === 'companeros') {
+                mostrarCompañeros();
+            } else if (tabName === 'tareas') {
+                mostrarTareas();
+            } else if (tabName === 'proyectos') {
+                mostrarProyectos();
+            } else if (tabName === 'ayuda') {
+                mostrarAyudas();
+            } else if (tabName === 'dashboard') {
+                loadDashboardData();
+            }
+        }
+
+        function mostrarCompañeros() {
+            const container = document.getElementById('companerosGrid');
+            container.innerHTML = '';
+            
+            compañeros.forEach(compañero => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = `
+                    <h3>👤 ${compañero.nombre}</h3>
+                    <p><strong>📧 ${compañero.email}</strong><br>🏢 ${compañero.area}</p>
+                    <span class="badge badge-${compañero.estado}">${compañero.estado}</span>
+                    <div class="meta-info">
+                        <span>📋 ${compañero.tareasActivas} tareas</span>
+                        <span>🚀 ${compañero.proyectos} proyectos</span>
+                    </div>
+                    <div class="skills">
+                        ${compañero.habilidades.map(habilidad => `<span class="skill-tag">${habilidad}</span>`).join('')}
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function mostrarTareas() {
+            const container = document.getElementById('tasksContainer');
+            container.innerHTML = '';
+            
+            tareas.forEach(tarea => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = `
+                    <h3>📋 ${tarea.titulo}</h3>
+                    <p>${tarea.descripcion}</p>
+                    <span class="badge badge-${tarea.prioridad}">${tarea.prioridad}</span>
+                    <span class="badge badge-${tarea.estado}">${tarea.estado}</span>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: ${tarea.progreso}%"></div>
+                    </div>
+                    <div class="meta-info">
+                        <span>📅 ${new Date(tarea.fechaLimite).toLocaleDateString()}</span>
+                        <span>👤 ${tarea.asignadoA}</span>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function mostrarProyectos() {
+            const container = document.getElementById('projectsContainer');
+            container.innerHTML = '';
+            
+            proyectos.forEach(proyecto => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = `
+                    <h3>🚀 ${proyecto.nombre}</h3>
+                    <p>${proyecto.descripcion}</p>
+                    <span class="badge badge-${proyecto.estado}">${proyecto.estado}</span>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: ${proyecto.progreso}%"></div>
+                    </div>
+                    <div class="meta-info">
+                        <span>💰 ${proyecto.presupuesto}</span>
+                        <span>👥 ${proyecto.miembros} miembros</span>
+                        <span>📅 ${proyecto.diasRestantes} días</span>
+                    </div>
+                    <p><strong>👤 Responsable:</strong> ${proyecto.responsable}</p>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function mostrarAyudas() {
+            const container = document.getElementById('helpContainer');
+            container.innerHTML = '';
+            
+            solicitudesAyuda.forEach(solicitud => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = `
+                    <h3>🎫 ${solicitud.titulo}</h3>
+                    <p>${solicitud.descripcion}</p>
+                    <span class="badge badge-${solicitud.prioridad}">${solicitud.prioridad}</span>
+                    <span class="badge badge-${solicitud.estado}">${solicitud.estado}</span>
+                    <div class="meta-info">
+                        <span>🏷️ ${solicitud.ticketId}</span>
+                        <span>🏢 ${solicitud.categoria}</span>
+                        <span>👤 ${solicitud.asignadoA}</span>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function loadDashboardData() {
+            loadMeetings();
+            loadActivity();
+            initChart();
+        }
+
+        function loadMeetings() {
+            const container = document.getElementById('meetingList');
+            container.innerHTML = '';
+            
+            reunionesHoy.forEach(reunion => {
+                const meetingItem = document.createElement('div');
+                meetingItem.className = 'meeting-item';
+                meetingItem.innerHTML = `
+                    <div class="meeting-time">${reunion.tiempo}</div>
+                    <div class="meeting-title">${reunion.titulo}</div>
+                    <div class="meeting-participants">👥 ${reunion.participantes}</div>
+                `;
+                container.appendChild(meetingItem);
+            });
+        }
+
+        function loadActivity() {
+            const container = document.getElementById('activityList');
+            container.innerHTML = '';
+            
+            actividadReciente.forEach(activity => {
+                const activityItem = document.createElement('div');
+                activityItem.className = 'activity-item';
+                activityItem.innerHTML = `
+                    <div class="activity-icon">
+                        <i class="fas ${activity.icon}"></i>
+                    </div>
+                    <div class="activity-content">
+                        <div class="activity-title">${activity.title}</div>
+                        <div class="activity-time">${activity.time}</div>
+                    </div>
+                `;
+                container.appendChild(activityItem);
+            });
+        }
+
+        function initChart() {
+            const ctx = document.getElementById('performanceChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'],
+                    datasets: [{
+                        label: 'Tareas Completadas',
+                        data: [12, 19, 15, 25, 22, 30, 28],
+                        borderColor: '#8b5cf6',
+                        backgroundColor: 'rgba(139, 92, 246, 0.1)',
+                        tension: 0.4
+                    }, {
+                        label: 'Proyectos Activos',
+                        data: [8, 11, 9, 13, 12, 15, 14],
+                        borderColor: '#10b981',
+                        backgroundColor: 'rgba(16, 185, 129, 0.1)',
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            labels: {
+                                color: '#ffffff'
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: {
+                                color: 'rgba(255, 255, 255, 0.1)'
+                            },
+                            ticks: {
+                                color: '#ffffff'
+                            }
+                        },
+                        x: {
+                            grid: {
+                                color: 'rgba(255, 255, 255, 0.1)'
+                            },
+                            ticks: {
+                                color: '#ffffff'
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        function logout() {
+            if (confirm('¿Estás seguro de que quieres cerrar sesión?')) {
+                alert('👋 Sesión cerrada correctamente');
+                // window.location.href = 'login.html';
+            }
+        }
+
+        function generateReport() {
+            alert('📊 Reporte generado exitosamente');
+        }
+
+        function previousDay() {
+            alert('📅 Día anterior');
+        }
+
+        function nextDay() {
+            alert('📅 Día siguiente');
+        }
+
+        // INICIALIZACIÓN
+        document.addEventListener('DOMContentLoaded', function() {
+            // Cargar usuario desde localStorage
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            if (currentUser) {
+                document.getElementById('userName').textContent = currentUser.nombre || 'Admin';
+            }
+            
+            // Cargar datos del dashboard
+            loadDashboardData();
+        });
+    </script>
+</body>
+</html>

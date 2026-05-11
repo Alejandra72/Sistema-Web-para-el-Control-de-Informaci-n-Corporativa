@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TECH GUARDIAN EMPIRE - Dashboard Corporativo</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Estilos adicionales para asegurar funcionamiento */
+        .page { display: none; }
+        .page.active { display: block; }
+        .companion-card, .task-card, .project-card, .help-card {
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            transition: all 0.3s ease;
+        }
+        .companion-card:hover, .task-card:hover, .project-card:hover, .help-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(139, 92, 246, 0.1);
+        }
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: var(--surface-light);
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 1rem 0;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-color), var(--primary-dark));
+            transition: width 0.3s ease;
+        }
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin: 0.25rem;
+        }
+        .badge-urgente { background: var(--error-color); color: white; }
+        .badge-alta { background: var(--warning-color); color: white; }
+        .badge-media { background: var(--primary-color); color: white; }
+        .badge-baja { background: var(--text-muted); color: white; }
+        .badge-activo { background: var(--success-color); color: white; }
+        .badge-ocupado { background: var(--warning-color); color: white; }
+        .badge-inactivo { background: var(--error-color); color: white; }
+        .badge-en-progreso { background: var(--primary-color); color: white; }
+        .badge-pendiente { background: var(--text-muted); color: white; }
+        .badge-completada { background: var(--success-color); color: white; }
+        .badge-crítico { background: var(--error-color); color: white; }
+        .badge-resuelto { background: var(--success-color); color: white; }
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        .meta-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 1rem 0;
+            font-size: 0.875rem;
+            color: var(--text-muted);
+        }
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+        .skill-tag {
+            background: var(--surface-light);
+            color: var(--text-secondary);
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-layout">
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fas fa-shield-alt"></i> TECH GUARDIAN EMPIRE</h2>
+                <div class="user-info">
+                    <img src="https://picsum.photos/seed/user/40/40" alt="Usuario" class="user-avatar">
+                    <div class="user-details">
+                        <span id="userName">Usuario</span>
+                        <span id="userEmail">usuario@tge.co</span>
+                    </div>
+                </div>
+            </div>
+            
+            <ul class="sidebar-menu">
+                <li><a href="#" class="menu-item" data-page="dashboard"><i class="fas fa-home"></i> Dashboard</a></li>
+                <li><a href="#" class="menu-item" data-page="companeros"><i class="fas fa-users"></i> Compañeros</a></li>
+                <li><a href="#" class="menu-item" data-page="tareas"><i class="fas fa-tasks"></i> Tareas</a></li>
+                <li><a href="#" class="menu-item" data-page="ayuda"><i class="fas fa-life-ring"></i> Ayuda</a></li>
+                <li><a href="#" class="menu-item" data-page="proyectos"><i class="fas fa-project-diagram"></i> Proyectos</a></li>
+                <li><a href="#" class="menu-item" data-page="estadisticas"><i class="fas fa-chart-bar"></i> Estadísticas</a></li>
+            </ul>
+            
+            <div class="sidebar-footer">
+                <button id="logoutBtn" class="btn-logout" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i> Cerrar Sesión
+                </button>
+            </div>
+        </nav>
+        
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Dashboard Page -->
+            <div id="dashboardPage" class="page active">
+                <div class="dashboard-header">
+                    <div class="welcome-section">
+                        <h1>Bienvenido a TECH GUARDIAN EMPIRE</h1>
+                        <p class="dashboard-subtitle">Sistema de Gestión Corporativa</p>
+                    </div>
+                </div>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="totalCompaneros">50</h3>
+                            <p>Compañeros Activos</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-tasks"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="totalTareas">12</h3>
+                            <p>Tareas Activas</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-life-ring"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="totalTickets">10</h3>
+                            <p>Tickets de Soporte</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Compañeros Page -->
+            <div id="companerosPage" class="page">
+                <div class="dashboard-header">
+                    <h1>Compañeros</h1>
+                    <p class="dashboard-subtitle">Equipo de 50 profesionales</p>
+                </div>
+                
+                <div class="cards-grid" id="companerosGrid">
+                    <!-- Compañeros se cargarán aquí -->
+                </div>
+            </div>
+
+            <!-- Tareas Page -->
+            <div id="tareasPage" class="page">
+                <div class="dashboard-header">
+                    <h1>Tareas</h1>
+                    <p class="dashboard-subtitle">Gestión de tareas del equipo</p>
+                </div>
+                
+                <div class="cards-grid" id="tasksContainer">
+                    <!-- Tareas se cargarán aquí -->
+                </div>
+            </div>
+
+            <!-- Ayuda Page -->
+            <div id="ayudaPage" class="page">
+                <div class="dashboard-header">
+                    <h1>Sistema de Ayuda</h1>
+                    <p class="dashboard-subtitle">Tickets de soporte y asistencia</p>
+                </div>
+                
+                <div class="cards-grid" id="helpContainer">
+                    <!-- Ayudas se cargarán aquí -->
+                </div>
+            </div>
+
+            <!-- Proyectos Page -->
+            <div id="proyectosPage" class="page">
+                <div class="dashboard-header">
+                    <h1>Proyectos</h1>
+                    <p class="dashboard-subtitle">Proyectos estratégicos corporativos</p>
+                </div>
+                
+                <div class="cards-grid" id="projectsContainer">
+                    <!-- Proyectos se cargarán aquí -->
+                </div>
+            </div>
+
+            <!-- Estadísticas Page -->
+            <div id="estadisticasPage" class="page">
+                <div class="dashboard-header">
+                    <h1>Estadísticas</h1>
+                    <p class="dashboard-subtitle">Métricas y análisis</p>
+                </div>
+                
+                <div class="stats-container">
+                    <div class="cards-grid">
+                        <div class="stat-card">
+                            <h3>📊 Productividad</h3>
+                            <p>87% de completion rate</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>⚡ Eficiencia</h3>
+                            <p>92% de proyectos en tiempo</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>😊 Satisfacción</h3>
+                            <p>4.8/5 rating del equipo</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>📈 Crecimiento</h3>
+                            <p>+23% este trimestre</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <div class="toast-content">
+            <div class="toast-icon">
+                <i class="fas fa-info-circle"></i>
+            </div>
+            <div class="toast-message" id="toastMessage">
+                Mensaje
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // DATOS CORPORATIVOS
+        const compañeros = [
+            { id: 1, nombre: "Carlos Mendoza", email: "carlos.mendoza@tge.co", area: "Dirección y Gerencia", avatar: "https://picsum.photos/seed/carlos/40/40", estado: "activo", tareasActivas: 3, proyectos: 2, habilidades: ["Liderazgo", "Gestión", "Estrategia"] },
+            { id: 2, nombre: "Laura Torres", email: "laura.torres@tge.co", area: "Dirección y Gerencia", avatar: "https://picsum.photos/seed/laura/40/40", estado: "ocupado", tareasActivas: 5, proyectos: 3, habilidades: ["Planificación", "Análisis", "Comunicación"] },
+            { id: 3, nombre: "Andrés Gómez", email: "andres.gomez@tge.co", area: "Finanzas", avatar: "https://picsum.photos/seed/andres/40/40", estado: "activo", tareasActivas: 7, proyectos: 4, habilidades: ["Finanzas", "Presupuestos", "Control"] },
+            { id: 4, nombre: "Sofía Ruiz", email: "sofia.ruiz@tge.co", area: "Recursos Humanos", avatar: "https://picsum.photos/seed/sofia/40/40", estado: "inactivo", tareasActivas: 2, proyectos: 1, habilidades: ["RRHH", "Talento", "Cultura"] },
+            { id: 5, nombre: "Valeria Moreno", email: "valeria.moreno@tge.co", area: "Producto", avatar: "https://picsum.photos/seed/valeria/40/40", estado: "ocupado", tareasActivas: 6, proyectos: 3, habilidades: ["Product Management", "UX Research", "Agile"] },
+            { id: 6, nombre: "Sebastián Ramírez", email: "sebastian.ramirez@tge.co", area: "Producto", avatar: "https://picsum.photos/seed/sebastian/40/40", estado: "activo", tareasActivas: 4, proyectos: 2, habilidades: ["Market Research", "Data Analysis", "Roadmapping"] },
+            { id: 7, nombre: "Mariana Castro", email: "mariana.castro@tge.co", area: "Diseño", avatar: "https://picsum.photos/seed/mariana/40/40", estado: "ocupado", tareasActivas: 8, proyectos: 4, habilidades: ["UI Design", "Figma", "Design Systems"] },
+            { id: 8, nombre: "Gabriela Álvarez", email: "gabriela.alvarez@tge.co", area: "Ingeniería Backend", avatar: "https://picsum.photos/seed/gabriela/40/40", estado: "activo", tareasActivas: 6, proyectos: 3, habilidades: ["Node.js", "MongoDB", "Microservices"] },
+            { id: 9, nombre: "Isabella Cortes", email: "isabella.cortes@tge.co", area: "Ingeniería Frontend", avatar: "https://picsum.photos/seed/isabella/40/40", estado: "ocupado", tareasActivas: 7, proyectos: 3, habilidades: ["React", "TypeScript", "Redux"] },
+            { id: 10, nombre: "Emmanuel Delgado", email: "emmanuel.delgado@tge.co", area: "Ingeniería Frontend", avatar: "https://picsum.photos/seed/emmanuel/40/40", estado: "activo", tareasActivas: 5, proyectos: 2, habilidades: ["Vue.js", "JavaScript", "CSS"] }
+        ];
+
+        const tareas = [
+            { id: 1, titulo: "Actualizar reportes financieros Q2", descripcion: "Preparar y presentar reportes financieros del segundo trimestre. Incluir análisis de ingresos, egresos y proyecciones.", prioridad: "urgente", estado: "en-progreso", progreso: 75, fechaLimite: "2024-05-15T17:00", asignadoA: "Carlos Mendoza", categoria: "Finanzas" },
+            { id: 2, titulo: "Revisar incidencias de seguridad", descripcion: "Analizar y resolver incidencias críticas de seguridad detectadas en el sistema. Aplicar parches necesarios.", prioridad: "urgente", estado: "pendiente", progreso: 30, fechaLimite: "2024-05-12T10:00", asignadoA: "Valentina Herrera", categoria: "Seguridad" },
+            { id: 3, titulo: "Reunión con equipo de desarrollo", descripcion: "Reunión semanal de seguimiento de proyectos. Revisar avances, bloqueos y próximos entregables.", prioridad: "alta", estado: "completada", progreso: 100, fechaLimite: "2024-05-10T14:00", asignadoA: "Laura Torres", categoria: "Gestión" },
+            { id: 4, titulo: "Actualizar base de datos principal", descripcion: "Realizar mantenimiento y actualización de la base de datos principal. Optimizar índices y limpiar registros obsoletos.", prioridad: "alta", estado: "en-progreso", progreso: 60, fechaLimite: "2024-05-18T23:59", asignadoA: "Gabriela Álvarez", categoria: "Base de Datos" },
+            { id: 5, titulo: "Implementar sistema de IA corporativa", descripcion: "Desarrollar módulo de inteligencia artificial para análisis predictivo y automatización de procesos.", prioridad: "media", estado: "pendiente", progreso: 15, fechaLimite: "2024-05-25T17:00", asignadoA: "Andrés Gómez", categoria: "Innovación" },
+            { id: 6, titulo: "Auditoría de cumplimiento GDPR", descripcion: "Realizar auditoría completa de cumplimiento de regulaciones GDPR. Documentar hallazgos y plan de acción.", prioridad: "alta", estado: "pendiente", progreso: 20, fechaLimite: "2024-05-20T12:00", asignadoA: "Daniela Fernández", categoria: "Legal" }
+        ];
+
+        const proyectos = [
+            { id: 1, nombre: "Sistema de IA Corporativa", descripcion: "Implementación de plataforma de inteligencia artificial para análisis predictivo, automatización de procesos y toma de decisiones basada en datos.", categoria: "Innovación", estado: "en-progreso", progreso: 65, miembros: 12, diasRestantes: 25, presupuesto: "$250,000", responsable: "Carlos Mendoza" },
+            { id: 2, nombre: "Plataforma de Seguridad TGE", descripcion: "Desarrollo de sistema integral de ciberseguridad con monitoreo en tiempo real, detección de amenazas y respuesta automática.", categoria: "Seguridad", estado: "en-progreso", progreso: 40, miembros: 8, diasRestantes: 35, presupuesto: "$180,000", responsable: "Valentina Herrera" },
+            { id: 3, nombre: "Dashboard Analytics Avanzado", descripcion: "Creación de dashboard interactivo con visualización de datos en tiempo real, KPIs personalizables y reportes automáticos.", categoria: "Analytics", estado: "activo", progreso: 85, miembros: 6, diasRestantes: 10, presupuesto: "$95,000", responsable: "Sebastián Ramírez" },
+            { id: 4, nombre: "Sistema de Control Empresarial", descripcion: "Plataforma integrada para gestión de procesos, control de calidad y seguimiento de métricas corporativas.", categoria: "Gestión", estado: "en-progreso", progreso: 55, miembros: 10, diasRestantes: 45, presupuesto: "$320,000", responsable: "Laura Torres" },
+            { id: 5, nombre: "Modernización de Infraestructura Cloud", descripcion: "Migración completa de sistemas on-premise a AWS con arquitectura serverless y microservicios.", categoria: "Infraestructura", estado: "activo", progreso: 70, miembros: 7, diasRestantes: 20, presupuesto: "$450,000", responsable: "Emmanuel Delgado" },
+            { id: 6, nombre: "Portal de Clientes Corporativo", descripcion: "Desarrollo de portal web para clientes con acceso a servicios, facturación electrónica y soporte integrado.", categoria: "Clientes", estado: "en-progreso", progreso: 45, miembros: 5, diasRestantes: 30, presupuesto: "$150,000", responsable: "Mariana Castro" }
+        ];
+
+        const solicitudesAyuda = [
+            { id: 1, titulo: "Ticket #001 - Caída de Servidor Principal", descripcion: "El servidor web principal está caído desde hace 30 minutos. Afectando a todos los usuarios del portal corporativo.", prioridad: "crítico", estado: "en-progreso", categoria: "Infraestructura", ticketId: "INF-2024-001", asignadoA: "Emmanuel Delgado" },
+            { id: 2, titulo: "Ticket #002 - Problema con Login OAuth", descripcion: "Los usuarios no pueden iniciar sesión mediante el sistema OAuth de Google. Error en el token de autenticación.", prioridad: "alto", estado: "pendiente", categoria: "Autenticación", ticketId: "AUTH-2024-002", asignadoA: "Gabriela Álvarez" },
+            { id: 3, titulo: "Ticket #003 - Lentitud en Dashboard Analytics", descripcion: "El dashboard de analytics está tardando más de 30 segundos en cargar. Necesito optimización de consultas y caché.", prioridad: "medio", estado: "resuelto", categoria: "Rendimiento", ticketId: "PERF-2024-003", asignadoA: "Sebastián Ramírez" },
+            { id: 4, titulo: "Ticket #004 - Error en Exportación de Reportes", descripcion: "La función de exportación de reportes a PDF está generando archivos corruptos. Los usuarios no pueden descargar los reportes financieros.", prioridad: "alto", estado: "en-progreso", categoria: "Reportes", ticketId: "REP-2024-004", asignadoA: "Isabella Cortes" },
+            { id: 5, titulo: "Ticket #005 - Sincronización de Calendario", descripcion: "El calendario corporativo no está sincronizando con Outlook. Los eventos no se actualizan automáticamente.", prioridad: "medio", estado: "pendiente", categoria: "Integración", ticketId: "INT-2024-005", asignadoA: "Samuel Gutierrez" }
+        ];
+
+        // FUNCIONES PRINCIPALES
+        function showPage(pageName) {
+            // Ocultar todas las páginas
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Mostrar la página seleccionada
+            const selectedPage = document.getElementById(pageName + 'Page');
+            if (selectedPage) {
+                selectedPage.classList.add('active');
+                
+                // Cargar datos específicos de la página
+                if (pageName === 'companeros') {
+                    mostrarCompañeros();
+                } else if (pageName === 'tareas') {
+                    mostrarTareas();
+                } else if (pageName === 'proyectos') {
+                    mostrarProyectos();
+                } else if (pageName === 'ayuda') {
+                    mostrarAyudas();
+                }
+            }
+            
+            // Actualizar menú activo
+            document.querySelectorAll('.menu-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            const activeMenuItem = document.querySelector(`[data-page="${pageName}"]`);
+            if (activeMenuItem) {
+                activeMenuItem.classList.add('active');
+            }
+        }
+
+        function mostrarCompañeros() {
+            const container = document.getElementById('companerosGrid');
+            container.innerHTML = '';
+            
+            compañeros.forEach(compañero => {
+                const card = document.createElement('div');
+                card.className = 'companion-card';
+                card.innerHTML = `
+                    <h3>👤 ${compañero.nombre}</h3>
+                    <p><strong>📧 ${compañero.email}</strong><br>🏢 ${compañero.area}</p>
+                    <span class="badge badge-${compañero.estado}">${compañero.estado}</span>
+                    <div class="meta-info">
+                        <span>📋 ${compañero.tareasActivas} tareas</span>
+                        <span>🚀 ${compañero.proyectos} proyectos</span>
+                    </div>
+                    <div class="skills">
+                        ${compañero.habilidades.map(habilidad => `<span class="skill-tag">${habilidad}</span>`).join('')}
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function mostrarTareas() {
+            const container = document.getElementById('tasksContainer');
+            container.innerHTML = '';
+            
+            tareas.forEach(tarea => {
+                const card = document.createElement('div');
+                card.className = 'task-card';
+                card.innerHTML = `
+                    <h3>📋 ${tarea.titulo}</h3>
+                    <p>${tarea.descripcion}</p>
+                    <span class="badge badge-${tarea.prioridad}">${tarea.prioridad}</span>
+                    <span class="badge badge-${tarea.estado}">${tarea.estado}</span>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: ${tarea.progreso}%"></div>
+                    </div>
+                    <div class="meta-info">
+                        <span>📅 ${new Date(tarea.fechaLimite).toLocaleDateString()}</span>
+                        <span>👤 ${tarea.asignadoA}</span>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function mostrarProyectos() {
+            const container = document.getElementById('projectsContainer');
+            container.innerHTML = '';
+            
+            proyectos.forEach(proyecto => {
+                const card = document.createElement('div');
+                card.className = 'project-card';
+                card.innerHTML = `
+                    <h3>🚀 ${proyecto.nombre}</h3>
+                    <p>${proyecto.descripcion}</p>
+                    <span class="badge badge-${proyecto.estado}">${proyecto.estado}</span>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: ${proyecto.progreso}%"></div>
+                    </div>
+                    <div class="meta-info">
+                        <span>💰 ${proyecto.presupuesto}</span>
+                        <span>👥 ${proyecto.miembros} miembros</span>
+                        <span>📅 ${proyecto.diasRestantes} días</span>
+                    </div>
+                    <p><strong>👤 Responsable:</strong> ${proyecto.responsable}</p>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function mostrarAyudas() {
+            const container = document.getElementById('helpContainer');
+            container.innerHTML = '';
+            
+            solicitudesAyuda.forEach(solicitud => {
+                const card = document.createElement('div');
+                card.className = 'help-card';
+                card.innerHTML = `
+                    <h3>🎫 ${solicitud.titulo}</h3>
+                    <p>${solicitud.descripcion}</p>
+                    <span class="badge badge-${solicitud.prioridad}">${solicitud.prioridad}</span>
+                    <span class="badge badge-${solicitud.estado}">${solicitud.estado}</span>
+                    <div class="meta-info">
+                        <span>🏷️ ${solicitud.ticketId}</span>
+                        <span>🏢 ${solicitud.categoria}</span>
+                        <span>👤 ${solicitud.asignadoA}</span>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function showToast(message, type = 'info') {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toastMessage');
+            
+            toast.className = `toast ${type}`;
+            toastMessage.textContent = message;
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        function logout() {
+            if (confirm('¿Estás seguro de que quieres cerrar sesión?')) {
+                showToast('👋 Sesión cerrada correctamente', 'success');
+                setTimeout(() => {
+                    window.location.href = 'login.html';
+                }, 2000);
+            }
+        }
+
+        // INICIALIZACIÓN
+        document.addEventListener('DOMContentLoaded', function() {
+            // Cargar usuario desde localStorage
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            if (currentUser) {
+                document.getElementById('userName').textContent = currentUser.nombre || 'Usuario';
+                document.getElementById('userEmail').textContent = currentUser.email || 'usuario@tge.co';
+            }
+            
+            // Event listeners del menú
+            document.querySelectorAll('.menu-item').forEach(item => {
+                item.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const pageName = this.getAttribute('data-page');
+                    showPage(pageName);
+                });
+            });
+        });
+
+        function showPage(pageName) {
+            console.log('=== NAVEGANDO A PÁGINA:', pageName, '===');
+            
+            // Ocultar todas las páginas
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            console.log('✅ Páginas ocultas');
+            
+            // Mostrar la página seleccionada
+            const selectedPage = document.getElementById(pageName + 'Page');
+            if (selectedPage) {
+                selectedPage.classList.add('active');
+                console.log('✅ Página', pageName, 'activada');
+                
+                // Cargar datos específicos de la página CADA VEZ que se navega
+                if (pageName === 'companeros') {
+                    console.log('🔄 CARGANDO COMPAÑEROS...');
+                    mostrarCompañeros();
+                    showToast(`👥 Mostrando ${compañeros.length} compañeros`, 'info', 2000);
+                } else if (pageName === 'tareas') {
+                    console.log('🔄 CARGANDO TAREAS...');
+                    mostrarTareas();
+                    showToast(`📋 Mostrando ${tareas.length} tareas`, 'info', 2000);
+                } else if (pageName === 'proyectos') {
+                    console.log('🔄 CARGANDO PROYECTOS...');
+                    mostrarProyectos();
+                    showToast(`🚀 Mostrando ${proyectos.length} proyectos`, 'info', 2000);
+                } else if (pageName === 'ayuda') {
+                    console.log('🔄 CARGANDO AYUDAS...');
+                    mostrarAyudas();
+                    showToast(`🎫 Mostrando ${solicitudesAyuda.length} solicitudes de ayuda`, 'info', 2000);
+                } else if (pageName === 'estadisticas') {
+                    console.log('🔄 CARGANDO ESTADÍSTICAS...');
+                    mostrarEstadisticas();
+                    showToast('📊 Estadísticas actualizadas', 'info', 2000);
+                } else if (pageName === 'dashboard') {
+                    console.log('🔄 CARGANDO DASHBOARD...');
+                    mostrarEstadisticas();
+                    showToast('🏠 Dashboard principal', 'info', 2000);
+                }
+            } else {
+                console.log('❌ Página', pageName, 'no encontrada');
+                showToast('Página en desarrollo', 'info');
+            }
+            
+            // Actualizar menú activo
+            document.querySelectorAll('.menu-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            const activeMenuItem = document.querySelector(`[data-page="${pageName}"]`);
+            if (activeMenuItem) {
+                activeMenuItem.classList.add('active');
+                console.log('✅ Menú activo actualizado');
+            }
+        }
+
+        function mostrarCompañeros() {
+            const container = document.getElementById('companerosGrid');
+            if (!container) return;
+
+            container.innerHTML = '';
+            
+            compañeros.forEach(compañero => {
+                const companionCard = crearCompañeroCard(compañero);
+                container.appendChild(companionCard);
+            });
+        }
+
+        function crearCompañeroCard(compañero) {
+            const card = document.createElement('div');
+            card.className = 'companion-card';
+            card.onclick = () => verPerfilCompanero(compañero.id);
+            
+            card.innerHTML = `
+                <div class="companion-header">
+                    <img src="${compañero.avatar}" alt="${compañero.nombre}" class="companion-avatar">
+                    <div class="companion-info">
+                        <h4>${compañero.nombre}</h4>
+                        <p>${compañero.area}</p>
+                        <span class="status-badge ${compañero.estado}">${compañero.estado}</span>
+                    </div>
+                </div>
+                <div class="companion-content">
+                    <div class="companion-stats">
+                        <span><i class="fas fa-tasks"></i> ${compañero.tareasActivas} tareas</span>
+                        <span><i class="fas fa-project-diagram"></i> ${compañero.proyectos} proyectos</span>
+                    </div>
+                    <div class="companion-skills">
+                        ${compañero.habilidades.map(habilidad => `<span class="skill-tag">${habilidad}</span>`).join('')}
+                    </div>
+                </div>
+                <div class="companion-footer">
+                    <span class="last-activity">${compañero.ultimaActividad || 'Hace poco'}</span>
+                    <div class="companion-actions">
+                        <button class="btn-chat" onclick="event.stopPropagation(); abrirChat(${compañero.id})">
+                            <i class="fas fa-comments"></i> Chat
+                        </button>
+                        <button class="btn-profile" onclick="event.stopPropagation(); verPerfilCompanero(${compañero.id})">
+                            <i class="fas fa-user"></i> Perfil
+                        </button>
+                        <button class="btn-email" onclick="event.stopPropagation(); enviarEmail(${compañero.id})">
+                            <i class="fas fa-envelope"></i> Email
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            return card;
+        }
+
+        function verPerfilCompanero(id) {
+            const compañero = compañeros.find(c => c.id === id);
+            if (compañero) {
+                showToast(`👤 Perfil: ${compañero.nombre}\n📧 Email: ${compañero.email}\n🏢 Área: ${compañero.area}\n📊 Estado: ${compañero.estado}\n📋 Tareas activas: ${compañero.tareasActivas}\n🚀 Proyectos: ${compañero.proyectos}`, 'info', 8000);
+            }
+        }
+
+        function abrirChat(id) {
+            const compañero = compañeros.find(c => c.id === id);
+            if (compañero) {
+                showToast(`💬 Chat iniciado con ${compañero.nombre}`, 'success', 3000);
+            }
+        }
+
+        function enviarEmail(id) {
+            const compañero = compañeros.find(c => c.id === id);
+            if (compañero) {
+                showToast(`📧 Email enviado a ${compañero.email}`, 'success', 3000);
+            }
+        }
+
+        function mostrarTodosCompaneros() {
+            document.getElementById('filtroEstadoCompaneros').value = '';
+            document.getElementById('filtroAreaCompaneros').value = '';
+            document.getElementById('buscarCompanero').value = '';
+            mostrarCompañeros();
+        }
+
+        function mostrarTareas() {
+            const container = document.getElementById('tasksContainer');
+            if (!container) return;
+
+            container.innerHTML = '';
+            
+            tareas.forEach(tarea => {
+                const taskCard = crearTareaCard(tarea);
+                container.appendChild(taskCard);
+            });
+        }
+
+        function crearTareaCard(tarea) {
+            const card = document.createElement('div');
+            card.className = `task-card ${tarea.prioridad} ${tarea.estado}`;
+            card.onclick = () => verDetallesTarea(tarea.id);
+            
+            card.innerHTML = `
+                <div class="task-header">
+                    <h3>${tarea.titulo}</h3>
+                    <span class="priority-badge ${tarea.prioridad}">${tarea.prioridad}</span>
+                </div>
+                <div class="task-content">
+                    <p>${tarea.descripcion}</p>
+                    <div class="task-meta">
+                        <span><i class="fas fa-calendar"></i> ${tarea.fechaLimite}</span>
+                        <span><i class="fas fa-user"></i> ${tarea.asignadoA}</span>
+                    </div>
+                </div>
+                <div class="task-footer">
+                    <span class="status-badge ${tarea.estado}">${tarea.estado}</span>
+                </div>
+            `;
+            
+            return card;
+        }
+
+        function verDetallesTarea(id) {
+            const tarea = tareas.find(t => t.id === id);
+            if (tarea) {
+                showToast(`📋 Tarea: ${tarea.titulo}\n${tarea.descripcion}\nPrioridad: ${tarea.prioridad}\nEstado: ${tarea.estado}`, 'info', 5000);
+            }
+        }
+
+        function mostrarAyudas() {
+            const container = document.getElementById('helpContainer');
+            if (!container) return;
+
+            container.innerHTML = '';
+            
+            solicitudesAyuda.forEach(solicitud => {
+                const ayudaCard = crearAyudaCard(solicitud);
+                container.appendChild(ayudaCard);
+            });
+        }
+
+        function mostrarProyectos() {
+            const container = document.getElementById('projectsContainer');
+            if (!container) return;
+
+            container.innerHTML = '';
+            
+            proyectos.forEach(proyecto => {
+                const projectCard = crearProyectoCard(proyecto);
+                container.appendChild(projectCard);
+            });
+        }
+
+        function crearProyectoCard(proyecto) {
+            const card = document.createElement('div');
+            card.className = `project-card ${proyecto.estado}`;
+            card.onclick = () => verDetallesProyecto(proyecto.id);
+            
+            card.innerHTML = `
+                <div class="project-header">
+                    <h4>${proyecto.nombre}</h4>
+                    <span class="status-badge ${proyecto.estado}">${proyecto.estado}</span>
+                </div>
+                <div class="project-content">
+                    <p>${proyecto.descripcion}</p>
+                    <div class="project-meta">
+                        <span><i class="fas fa-tag"></i> ${proyecto.categoria}</span>
+                        <span><i class="fas fa-users"></i> ${proyecto.miembros} miembros</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: ${proyecto.progreso}%"></div>
+                    </div>
+                    <span class="progress-text">${proyecto.progreso}% completado</span>
+                </div>
+            `;
+            
+            return card;
+        }
+
+        function crearAyudaCard(solicitud) {
+            const card = document.createElement('div');
+            card.className = `help-card ${solicitud.prioridad} ${solicitud.estado}`;
+            card.onclick = () => verDetallesAyuda(solicitud.id);
+            
+            card.innerHTML = `
+                <div class="help-header">
+                    <h4>${solicitud.titulo}</h4>
+                    <span class="priority-badge ${solicitud.prioridad}">${solicitud.prioridad}</span>
+                </div>
+                <div class="help-content">
+                    <p>${solicitud.descripcion}</p>
+                    <div class="help-meta">
+                        <span><i class="fas fa-tag"></i> ${solicitud.ticketId}</span>
+                        <span><i class="fas fa-user"></i> Para: ${solicitud.para}</span>
+                        <span><i class="fas fa-clock"></i> ${solicitud.fecha}</span>
+                    </div>
+                </div>
+                <div class="help-footer">
+                    <span class="status-badge ${solicitud.estado}">${solicitud.estado}</span>
+                    <div class="help-actions">
+                        <button class="btn-small" onclick="event.stopPropagation(); resolverAyuda(${solicitud.id})">
+                            <i class="fas fa-check"></i> Resolver
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            return card;
+        }
+
+        function verDetallesAyuda(id) {
+            const solicitud = solicitudesAyuda.find(s => s.id === id);
+            if (solicitud) {
+                showToast(`🎫 ${solicitud.titulo}\n📝 ${solicitud.descripcion}\n🎯 Prioridad: ${solicitud.prioridad}\n📊 Estado: ${solicitud.estado}\n👤 Asignado a: ${solicitud.asignadoA}\n📅 ${solicitud.fecha}`, 'info', 6000);
+            }
+        }
+
+        function resolverAyuda(id) {
+            if (confirm('¿Marcar esta solicitud como resuelta?')) {
+                showToast('Solicitud marcada como resuelta', 'success');
+            }
+        }
+
+        function verDetallesProyecto(id) {
+            const proyecto = proyectos.find(p => p.id === id);
+            if (proyecto) {
+                const detalles = `🚀 ${proyecto.nombre}\n${proyecto.descripcion}\n💰 Presupuesto: ${proyecto.presupuesto}\n👤 Responsable: ${proyecto.responsable}\n📊 Progreso: ${proyecto.progreso}%\n👥 Miembros: ${proyecto.miembros}\n⏰ Días restantes: ${proyecto.diasRestantes}`;
+                showToast(detalles, 'info', 6000);
+            }
+        }
+
+        function mostrarEstadisticas() {
+            console.log('Mostrando estadísticas');
+            // Aquí se pueden agregar gráficos con Chart.js o similar
+        }
+
+        function logout() {
+            if (confirm('¿Estás seguro de que quieres cerrar sesión?')) {
+                localStorage.removeItem('currentUser');
+                showToast('👋 Sesión cerrada correctamente', 'success', 2000);
+                setTimeout(() => {
+                    window.location.href = '../login.html';
+                }, 2000);
+            }
+        }
+
+        function showToast(message, type = 'info', duration = 3000) {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toastMessage');
+            
+            toastMessage.textContent = message;
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, duration);
+        }
+
+        // ===========================================
+        // EVENT LISTENERS
+        // ===========================================
+
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('=== PÁGINA CARGADA - INICIALIZANDO SISTEMA ===');
+            
+            // Inicializar dashboard
+            inicializarDashboard();
+            
+            // Solo cargar estadísticas al inicio (para el dashboard principal)
+            mostrarEstadisticas();
+            
+            // Agregar event listeners a los items del menú
+            document.querySelectorAll('.menu-item').forEach(item => {
+                item.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const pageName = this.getAttribute('data-page');
+                    console.log('Click en menú:', pageName);
+                    showPage(pageName);
+                });
+            });
+            
+            // Filtros de compañeros
+            document.getElementById('filtroEstadoCompaneros')?.addEventListener('change', mostrarCompañeros);
+            document.getElementById('filtroAreaCompaneros')?.addEventListener('change', mostrarCompañeros);
+            document.getElementById('buscarCompanero')?.addEventListener('input', mostrarCompañeros);
+            
+            console.log('=== SISTEMA INICIADO CORRECTAMENTE ===');
+        });
+
+        // Función global de logout
+        window.logout = logout;
+        window.showPage = showPage;
+        window.verPerfilCompanero = verPerfilCompanero;
+        window.abrirChat = abrirChat;
+        window.enviarEmail = enviarEmail;
+        window.mostrarTodosCompaneros = mostrarTodosCompaneros;
+    </script>
+</body>
+</html>

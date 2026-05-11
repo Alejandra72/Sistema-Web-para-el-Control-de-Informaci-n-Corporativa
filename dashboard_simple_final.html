@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TECH GUARDIAN EMPIRE - Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #0a0a0a;
+            color: #ffffff;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px;
+            background: linear-gradient(135deg, #8b5cf6, #6366f1);
+            border-radius: 15px;
+        }
+
+        .header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .nav-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 15px 30px;
+            background: #1a1a1a;
+            color: #ffffff;
+            border: 2px solid #8b5cf6;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .tab-btn:hover {
+            background: #8b5cf6;
+            transform: translateY(-2px);
+        }
+
+        .tab-btn.active {
+            background: #8b5cf6;
+            color: #000000;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: #1a1a1a;
+            padding: 25px;
+            border-radius: 15px;
+            border: 2px solid #333;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            border-color: #8b5cf6;
+            box-shadow: 0 10px 30px rgba(139, 92, 246, 0.3);
+        }
+
+        .stat-number {
+            font-size: 3em;
+            font-weight: bold;
+            color: #8b5cf6;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            color: #ccc;
+            font-size: 1.1em;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: #1a1a1a;
+            border: 2px solid #333;
+            border-radius: 15px;
+            padding: 25px;
+            transition: all 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: #8b5cf6;
+            box-shadow: 0 10px 30px rgba(139, 92, 246, 0.3);
+        }
+
+        .card h3 {
+            color: #8b5cf6;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        .card p {
+            color: #ccc;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: bold;
+            margin: 5px;
+        }
+
+        .badge-urgente { background: #ef4444; color: white; }
+        .badge-alta { background: #f59e0b; color: white; }
+        .badge-media { background: #8b5cf6; color: white; }
+        .badge-baja { background: #6b7280; color: white; }
+        .badge-activo { background: #10b981; color: white; }
+        .badge-ocupado { background: #f59e0b; color: white; }
+        .badge-inactivo { background: #ef4444; color: white; }
+        .badge-en-progreso { background: #3b82f6; color: white; }
+        .badge-pendiente { background: #6b7280; color: white; }
+        .badge-completada { background: #10b981; color: white; }
+        .badge-crítico { background: #dc2626; color: white; }
+        .badge-resuelto { background: #10b981; color: white; }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #333;
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 15px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #8b5cf6, #6366f1);
+            transition: width 0.3s ease;
+        }
+
+        .meta-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 15px 0;
+            font-size: 0.9em;
+            color: #999;
+        }
+
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 15px;
+        }
+
+        .skill-tag {
+            background: #333;
+            color: #ccc;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.85em;
+        }
+
+        .user-info {
+            background: #1a1a1a;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            text-align: center;
+            border: 2px solid #333;
+        }
+
+        .logout-btn {
+            background: #ef4444;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 15px;
+            transition: all 0.3s;
+        }
+
+        .logout-btn:hover {
+            background: #dc2626;
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 768px) {
+            .container { padding: 10px; }
+            .header h1 { font-size: 2em; }
+            .nav-tabs { flex-direction: column; }
+            .tab-btn { width: 100%; }
+            .cards-grid { grid-template-columns: 1fr; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="user-info">
+            <h2>👤 Usuario: Admin</h2>
+            <p>📧 admin@tge.co</p>
+            <button class="logout-btn" onclick="alert('Sesión cerrada')">Cerrar Sesión</button>
+        </div>
+
+        <div class="header">
+            <h1>🛡️ TECH GUARDIAN EMPIRE</h1>
+            <p>Dashboard Corporativo - Sistema de Gestión Empresarial</p>
+        </div>
+
+        <div class="nav-tabs">
+            <button class="tab-btn active" onclick="showTab('dashboard')">🏠 Dashboard</button>
+            <button class="tab-btn" onclick="showTab('companeros')">👥 Compañeros</button>
+            <button class="tab-btn" onclick="showTab('tareas')">📋 Tareas</button>
+            <button class="tab-btn" onclick="showTab('proyectos')">🚀 Proyectos</button>
+            <button class="tab-btn" onclick="showTab('ayuda')">🆘 Ayuda</button>
+        </div>
+
+        <!-- Dashboard Tab -->
+        <div id="dashboard" class="tab-content active">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">50</div>
+                    <div class="stat-label">👥 Compañeros</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">12</div>
+                    <div class="stat-label">📋 Tareas Activas</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">12</div>
+                    <div class="stat-label">🚀 Proyectos</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">10</div>
+                    <div class="stat-label">🎫 Tickets Soporte</div>
+                </div>
+            </div>
+            
+            <div style="background: #1a1a1a; padding: 30px; border-radius: 15px; border: 2px solid #333;">
+                <h2 style="color: #8b5cf6; margin-bottom: 20px;">📊 Resumen General</h2>
+                <p style="color: #ccc; line-height: 1.8;">
+                    <strong>✅ Sistema Operativo:</strong> Dashboard corporativo completamente funcional<br>
+                    <strong>📈 Productividad:</strong> 87% de completion rate<br>
+                    <strong>👥 Equipo:</strong> 50 profesionales activos<br>
+                    <strong>🎯 Objetivos:</strong> 12 proyectos estratégicos en ejecución<br>
+                    <strong>📊 Métricas:</strong> Tiempo real de todas las operaciones
+                </p>
+            </div>
+        </div>
+
+        <!-- Compañeros Tab -->
+        <div id="companeros" class="tab-content">
+            <h2 style="color: #8b5cf6; margin-bottom: 30px;">👥 Equipo de 50 Profesionales</h2>
+            <div class="cards-grid" id="companerosGrid">
+                <!-- Compañeros se cargarán aquí -->
+            </div>
+        </div>
+
+        <!-- Tareas Tab -->
+        <div id="tareas" class="tab-content">
+            <h2 style="color: #8b5cf6; margin-bottom: 30px;">📋 12 Tareas Corporativas Activas</h2>
+            <div class="cards-grid" id="tasksContainer">
+                <!-- Tareas se cargarán aquí -->
+            </div>
+        </div>
+
+        <!-- Proyectos Tab -->
+        <div id="proyectos" class="tab-content">
+            <h2 style="color: #8b5cf6; margin-bottom: 30px;">🚀 12 Proyectos Estratégicos</h2>
+            <div class="cards-grid" id="projectsContainer">
+                <!-- Proyectos se cargarán aquí -->
+            </div>
+        </div>
+
+        <!-- Ayuda Tab -->
+        <div id="ayuda" class="tab-content">
+            <h2 style="color: #8b5cf6; margin-bottom: 30px;">🆘 10 Tickets de Soporte Activos</h2>
+            <div class="cards-grid" id="helpContainer">
+                <!-- Ayudas se cargarán aquí -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // DATOS CORPORATIVOS
+        const compañeros = [
+            { id: 1, nombre: "Carlos Mendoza", email: "carlos.mendoza@tge.co", area: "Dirección y Gerencia", avatar: "https://picsum.photos/seed/carlos/40/40", estado: "activo", tareasActivas: 3, proyectos: 2, habilidades: ["Liderazgo", "Gestión", "Estrategia"] },
+            { id: 2, nombre: "Laura Torres", email: "laura.torres@tge.co", area: "Dirección y Gerencia", avatar: "https://picsum.photos/seed/laura/40/40", estado: "ocupado", tareasActivas: 5, proyectos: 3, habilidades: ["Planificación", "Análisis", "Comunicación"] },
+            { id: 3, nombre: "Andrés Gómez", email: "andres.gomez@tge.co", area: "Finanzas", avatar: "https://picsum.photos/seed/andres/40/40", estado: "activo", tareasActivas: 7, proyectos: 4, habilidades: ["Finanzas", "Presupuestos", "Control"] },
+            { id: 4, nombre: "Sofía Ruiz", email: "sofia.ruiz@tge.co", area: "Recursos Humanos", avatar: "https://picsum.photos/seed/sofia/40/40", estado: "inactivo", tareasActivas: 2, proyectos: 1, habilidades: ["RRHH", "Talento", "Cultura"] },
+            { id: 5, nombre: "Valeria Moreno", email: "valeria.moreno@tge.co", area: "Producto", avatar: "https://picsum.photos/seed/valeria/40/40", estado: "ocupado", tareasActivas: 6, proyectos: 3, habilidades: ["Product Management", "UX Research", "Agile"] },
+            { id: 6, nombre: "Sebastián Ramírez", email: "sebastian.ramirez@tge.co", area: "Producto", avatar: "https://picsum.photos/seed/sebastian/40/40", estado: "activo", tareasActivas: 4, proyectos: 2, habilidades: ["Market Research", "Data Analysis", "Roadmapping"] },
+            { id: 7, nombre: "Mariana Castro", email: "mariana.castro@tge.co", area: "Diseño", avatar: "https://picsum.photos/seed/mariana/40/40", estado: "ocupado", tareasActivas: 8, proyectos: 4, habilidades: ["UI Design", "Figma", "Design Systems"] },
+            { id: 8, nombre: "Gabriela Álvarez", email: "gabriela.alvarez@tge.co", area: "Ingeniería Backend", avatar: "https://picsum.photos/seed/gabriela/40/40", estado: "activo", tareasActivas: 6, proyectos: 3, habilidades: ["Node.js", "MongoDB", "Microservices"] },
+            { id: 9, nombre: "Isabella Cortes", email: "isabella.cortes@tge.co", area: "Ingeniería Frontend", avatar: "https://picsum.photos/seed/isabella/40/40", estado: "ocupado", tareasActivas: 7, proyectos: 3, habilidades: ["React", "TypeScript", "Redux"] },
+            { id: 10, nombre: "Emmanuel Delgado", email: "emmanuel.delgado@tge.co", area: "Ingeniería Frontend", avatar: "https://picsum.photos/seed/emmanuel/40/40", estado: "activo", tareasActivas: 5, proyectos: 2, habilidades: ["Vue.js", "JavaScript", "CSS"] }
+        ];
+
+        const tareas = [
+            { id: 1, titulo: "Actualizar reportes financieros Q2", descripcion: "Preparar y presentar reportes financieros del segundo trimestre. Incluir análisis de ingresos, egresos y proyecciones.", prioridad: "urgente", estado: "en-progreso", progreso: 75, fechaLimite: "2024-05-15T17:00", asignadoA: "Carlos Mendoza", categoria: "Finanzas" },
+            { id: 2, titulo: "Revisar incidencias de seguridad", descripcion: "Analizar y resolver incidencias críticas de seguridad detectadas en el sistema. Aplicar parches necesarios.", prioridad: "urgente", estado: "pendiente", progreso: 30, fechaLimite: "2024-05-12T10:00", asignadoA: "Valentina Herrera", categoria: "Seguridad" },
+            { id: 3, titulo: "Reunión con equipo de desarrollo", descripcion: "Reunión semanal de seguimiento de proyectos. Revisar avances, bloqueos y próximos entregables.", prioridad: "alta", estado: "completada", progreso: 100, fechaLimite: "2024-05-10T14:00", asignadoA: "Laura Torres", categoria: "Gestión" },
+            { id: 4, titulo: "Actualizar base de datos principal", descripcion: "Realizar mantenimiento y actualización de la base de datos principal. Optimizar índices y limpiar registros obsoletos.", prioridad: "alta", estado: "en-progreso", progreso: 60, fechaLimite: "2024-05-18T23:59", asignadoA: "Gabriela Álvarez", categoria: "Base de Datos" },
+            { id: 5, titulo: "Implementar sistema de IA corporativa", descripcion: "Desarrollar módulo de inteligencia artificial para análisis predictivo y automatización de procesos.", prioridad: "media", estado: "pendiente", progreso: 15, fechaLimite: "2024-05-25T17:00", asignadoA: "Andrés Gómez", categoria: "Innovación" },
+            { id: 6, titulo: "Auditoría de cumplimiento GDPR", descripcion: "Realizar auditoría completa de cumplimiento de regulaciones GDPR. Documentar hallazgos y plan de acción.", prioridad: "alta", estado: "pendiente", progreso: 20, fechaLimite: "2024-05-20T12:00", asignadoA: "Daniela Fernández", categoria: "Legal" }
+        ];
+
+        const proyectos = [
+            { id: 1, nombre: "Sistema de IA Corporativa", descripcion: "Implementación de plataforma de inteligencia artificial para análisis predictivo, automatización de procesos y toma de decisiones basada en datos.", categoria: "Innovación", estado: "en-progreso", progreso: 65, miembros: 12, diasRestantes: 25, presupuesto: "$250,000", responsable: "Carlos Mendoza" },
+            { id: 2, nombre: "Plataforma de Seguridad TGE", descripcion: "Desarrollo de sistema integral de ciberseguridad con monitoreo en tiempo real, detección de amenazas y respuesta automática.", categoria: "Seguridad", estado: "en-progreso", progreso: 40, miembros: 8, diasRestantes: 35, presupuesto: "$180,000", responsable: "Valentina Herrera" },
+            { id: 3, nombre: "Dashboard Analytics Avanzado", descripcion: "Creación de dashboard interactivo con visualización de datos en tiempo real, KPIs personalizables y reportes automáticos.", categoria: "Analytics", estado: "activo", progreso: 85, miembros: 6, diasRestantes: 10, presupuesto: "$95,000", responsable: "Sebastián Ramírez" },
+            { id: 4, nombre: "Sistema de Control Empresarial", descripcion: "Plataforma integrada para gestión de procesos, control de calidad y seguimiento de métricas corporativas.", categoria: "Gestión", estado: "en-progreso", progreso: 55, miembros: 10, diasRestantes: 45, presupuesto: "$320,000", responsable: "Laura Torres" },
+            { id: 5, nombre: "Modernización de Infraestructura Cloud", descripcion: "Migración completa de sistemas on-premise a AWS con arquitectura serverless y microservicios.", categoria: "Infraestructura", estado: "activo", progreso: 70, miembros: 7, diasRestantes: 20, presupuesto: "$450,000", responsable: "Emmanuel Delgado" },
+            { id: 6, nombre: "Portal de Clientes Corporativo", descripcion: "Desarrollo de portal web para clientes con acceso a servicios, facturación electrónica y soporte integrado.", categoria: "Clientes", estado: "en-progreso", progreso: 45, miembros: 5, diasRestantes: 30, presupuesto: "$150,000", responsable: "Mariana Castro" }
+        ];
+
+        const solicitudesAyuda = [
+            { id: 1, titulo: "Ticket #001 - Caída de Servidor Principal", descripcion: "El servidor web principal está caído desde hace 30 minutos. Afectando a todos los usuarios del portal corporativo.", prioridad: "crítico", estado: "en-progreso", categoria: "Infraestructura", ticketId: "INF-2024-001", asignadoA: "Emmanuel Delgado" },
+            { id: 2, titulo: "Ticket #002 - Problema con Login OAuth", descripcion: "Los usuarios no pueden iniciar sesión mediante el sistema OAuth de Google. Error en el token de autenticación.", prioridad: "alto", estado: "pendiente", categoria: "Autenticación", ticketId: "AUTH-2024-002", asignadoA: "Gabriela Álvarez" },
+            { id: 3, titulo: "Ticket #003 - Lentitud en Dashboard Analytics", descripcion: "El dashboard de analytics está tardando más de 30 segundos en cargar. Necesito optimización de consultas y caché.", prioridad: "medio", estado: "resuelto", categoria: "Rendimiento", ticketId: "PERF-2024-003", asignadoA: "Sebastián Ramírez" },
+            { id: 4, titulo: "Ticket #004 - Error en Exportación de Reportes", descripcion: "La función de exportación de reportes a PDF está generando archivos corruptos. Los usuarios no pueden descargar los reportes financieros.", prioridad: "alto", estado: "en-progreso", categoria: "Reportes", ticketId: "REP-2024-004", asignadoA: "Isabella Cortes" },
+            { id: 5, titulo: "Ticket #005 - Sincronización de Calendario", descripcion: "El calendario corporativo no está sincronizando con Outlook. Los eventos no se actualizan automáticamente.", prioridad: "medio", estado: "pendiente", categoria: "Integración", ticketId: "INT-2024-005", asignadoA: "Samuel Gutierrez" }
+        ];
+
+        // FUNCIONES PRINCIPALES
+        function showTab(tabName) {
+            // Hide all tabs
+            const tabs = document.querySelectorAll('.tab-content');
+            tabs.forEach(tab => tab.classList.remove('active'));
+            
+            // Remove active class from all buttons
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            
+            // Show selected tab
+            document.getElementById(tabName).classList.add('active');
+            
+            // Add active class to clicked button
+            event.target.classList.add('active');
+            
+            // Load data for specific tabs
+            if (tabName === 'companeros') {
+                mostrarCompañeros();
+            } else if (tabName === 'tareas') {
+                mostrarTareas();
+            } else if (tabName === 'proyectos') {
+                mostrarProyectos();
+            } else if (tabName === 'ayuda') {
+                mostrarAyudas();
+            }
+        }
+
+        function mostrarCompañeros() {
+            const container = document.getElementById('companerosGrid');
+            container.innerHTML = '';
+            
+            compañeros.forEach(compañero => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = `
+                    <h3>👤 ${compañero.nombre}</h3>
+                    <p><strong>📧 ${compañero.email}</strong><br>🏢 ${compañero.area}</p>
+                    <span class="badge badge-${compañero.estado}">${compañero.estado}</span>
+                    <div class="meta-info">
+                        <span>📋 ${compañero.tareasActivas} tareas</span>
+                        <span>🚀 ${compañero.proyectos} proyectos</span>
+                    </div>
+                    <div class="skills">
+                        ${compañero.habilidades.map(habilidad => `<span class="skill-tag">${habilidad}</span>`).join('')}
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function mostrarTareas() {
+            const container = document.getElementById('tasksContainer');
+            container.innerHTML = '';
+            
+            tareas.forEach(tarea => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = `
+                    <h3>📋 ${tarea.titulo}</h3>
+                    <p>${tarea.descripcion}</p>
+                    <span class="badge badge-${tarea.prioridad}">${tarea.prioridad}</span>
+                    <span class="badge badge-${tarea.estado}">${tarea.estado}</span>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: ${tarea.progreso}%"></div>
+                    </div>
+                    <div class="meta-info">
+                        <span>📅 ${new Date(tarea.fechaLimite).toLocaleDateString()}</span>
+                        <span>👤 ${tarea.asignadoA}</span>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function mostrarProyectos() {
+            const container = document.getElementById('projectsContainer');
+            container.innerHTML = '';
+            
+            proyectos.forEach(proyecto => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = `
+                    <h3>🚀 ${proyecto.nombre}</h3>
+                    <p>${proyecto.descripcion}</p>
+                    <span class="badge badge-${proyecto.estado}">${proyecto.estado}</span>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: ${proyecto.progreso}%"></div>
+                    </div>
+                    <div class="meta-info">
+                        <span>💰 ${proyecto.presupuesto}</span>
+                        <span>👥 ${proyecto.miembros} miembros</span>
+                        <span>📅 ${proyecto.diasRestantes} días</span>
+                    </div>
+                    <p><strong>👤 Responsable:</strong> ${proyecto.responsable}</p>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function mostrarAyudas() {
+            const container = document.getElementById('helpContainer');
+            container.innerHTML = '';
+            
+            solicitudesAyuda.forEach(solicitud => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = `
+                    <h3>🎫 ${solicitud.titulo}</h3>
+                    <p>${solicitud.descripcion}</p>
+                    <span class="badge badge-${solicitud.prioridad}">${solicitud.prioridad}</span>
+                    <span class="badge badge-${solicitud.estado}">${solicitud.estado}</span>
+                    <div class="meta-info">
+                        <span>🏷️ ${solicitud.ticketId}</span>
+                        <span>🏢 ${solicitud.categoria}</span>
+                        <span>👤 ${solicitud.asignadoA}</span>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // Auto-refresh stats every 30 seconds
+        setInterval(() => {
+            console.log('📊 Dashboard actualizado');
+        }, 30000);
+    </script>
+</body>
+</html>
